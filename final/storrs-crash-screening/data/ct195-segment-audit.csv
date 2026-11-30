@@ -1,0 +1,69 @@
+id,label,nearest_cross_street,road_class,miles,crashes_2021,crashes_2022,crashes_2023,crashes_2024,crashes_2025,harm_5y,AADT_2021,AADT_2022,AADT_2023,AADT_2024,vehicle_miles_4y,matched_per_million_vehicle_miles_4y
+1060463,Storrs Road · mile 1.72–2.05,Conantville Road,Other Principal Arterial,0.33,4,1,2,6,0,7,8100,8100,11500,11500,4725435,2.751
+1060464,Storrs Road · mile 2.05–2.06,Conantville Road,Other Principal Arterial,0.01,0,0,0,0,0,0,8100,8100,11500,11500,143195,0.0
+1060465,Storrs Road · mile 2.06–2.14,Conantville Road,Other Principal Arterial,0.08,0,1,0,0,0,0,9100,9100,12200,12200,1244896,0.803
+1060466,Storrs Road · mile 2.14–2.20,Puddin Lane,Other Principal Arterial,0.06,0,0,1,0,0,1,9100,9100,12200,12200,933672,1.071
+1060467,Storrs Road · mile 2.20–2.25,Puddin Lane,Other Principal Arterial,0.05,0,0,0,0,1,1,9100,9100,12200,12200,778060,0.0
+1060468,Storrs Road · mile 2.25–2.28,Puddin Lane,Other Principal Arterial,0.03,0,1,0,0,0,0,9100,9100,12200,12200,466836,2.142
+1060469,Storrs Road · mile 2.28–2.33,Puddin Lane,Other Principal Arterial,0.05,0,1,0,1,0,1,9100,9100,12200,12200,778060,2.57
+1060470,Storrs Road · mile 2.33–2.40,Puddin Lane,Other Principal Arterial,0.07,0,0,0,0,1,0,9100,9100,12200,12200,1089284,0.0
+1159067,Storrs Road · mile 2.40–2.74,Mansfield Hollow Road,Other Principal Arterial,0.34,1,4,1,3,2,1,9100,9100,12200,12200,5290808,1.701
+1159068,Storrs Road · mile 2.74–2.88,Mansfield Hollow Road,Other Principal Arterial,0.14,0,1,0,0,1,2,9100,9100,12200,12200,2178568,0.459
+1159069,Storrs Road · mile 2.88–3.23,Old Mansfield Hollow Road,Other Principal Arterial,0.35,2,0,0,1,1,1,9100,9100,12200,12200,5446420,0.551
+1064985,Storrs Road · mile 3.23–3.28,Bassetts Bridge Road,Other Principal Arterial,0.05,0,0,1,1,0,0,9100,9100,12200,12200,778060,2.57
+1156322,Storrs Road · mile 3.28–3.50,Cemetery Road,Other Principal Arterial,0.22,1,2,3,1,3,0,9300,9300,14200,14200,3777224,1.853
+1156323,Storrs Road · mile 3.50–3.66,Cemetery Road,Other Principal Arterial,0.16,1,2,1,1,0,2,9300,9300,14200,14200,2747072,1.82
+1156324,Storrs Road · mile 3.66–3.69,Centre Street,Other Principal Arterial,0.03,0,1,0,0,0,0,9300,9300,14200,14200,515076,1.941
+1060410,Storrs Road · mile 3.69–3.74,Warrenville Road,Other Principal Arterial,0.05,0,0,0,0,0,0,9300,9300,14200,14200,858460,0.0
+1060408,Storrs Road · mile 3.74–3.75,Warrenville Road,Other Principal Arterial,0.01,0,0,0,0,0,0,9300,9300,14200,14200,171692,0.0
+1152903,Storrs Road · mile 3.75–3.78,Browns Road,Other Principal Arterial,0.03,0,0,0,1,0,0,7500,7500,12200,12200,431796,2.316
+1152904,Storrs Road · mile 3.78–3.92,Dodd Road,Other Principal Arterial,0.14,0,1,2,0,0,1,7500,7500,12200,12200,2015048,1.489
+1060409,Storrs Road · mile 3.92–4.06,Dodd Road,Other Principal Arterial,0.14,0,0,0,1,1,0,7500,7500,12200,12200,2015048,0.496
+1060411,Storrs Road · mile 4.06–4.10,Chaffeeville Road,Other Principal Arterial,0.04,1,1,0,0,0,1,7500,7500,12200,12200,575728,3.474
+1060412,Storrs Road · mile 4.10–4.12,Chaffeeville Road,Other Principal Arterial,0.02,0,0,0,0,0,0,7500,7500,12200,12200,287864,0.0
+1060413,Storrs Road · mile 4.12–4.14,Chaffeeville Road,Other Principal Arterial,0.02,0,0,1,0,0,1,7500,7500,12200,12200,287864,3.474
+1060414,Storrs Road · mile 4.14–4.16,Chaffeeville Road,Other Principal Arterial,0.02,0,1,0,1,0,0,7500,7500,12200,12200,287864,6.948
+1060415,Storrs Road · mile 4.16–4.25,Chaffeeville Road,Other Principal Arterial,0.09,1,1,0,0,2,0,7500,7500,12200,12200,1295388,1.544
+1159057,Storrs Road · mile 4.25–4.31,Clover Mill Road,Other Principal Arterial,0.06,0,0,1,0,2,1,7500,7500,12200,12200,863592,1.158
+1159058,Storrs Road · mile 4.31–4.35,Clover Mill Road,Other Principal Arterial,0.04,0,0,1,0,0,0,7500,7500,12200,12200,575728,1.737
+1060416,Storrs Road · mile 4.35–4.43,Clover Mill Road,Other Principal Arterial,0.08,0,0,1,0,1,0,7500,7500,12200,12200,1151456,0.868
+1154110,Storrs Road · mile 4.43–4.59,Clover Mill Road,Other Principal Arterial,0.16,0,1,1,1,2,2,7500,7500,12200,12200,2302912,1.303
+1154111,Storrs Road · mile 4.59–4.61,Clover Mill Road,Other Principal Arterial,0.02,0,0,0,0,0,0,7500,7500,12200,12200,287864,0.0
+1060417,Storrs Road · mile 4.61–5.35,Clover Mill Road,Other Principal Arterial,0.74,1,2,5,1,2,1,7500,7500,12200,12200,10650968,0.845
+1155654,Storrs Road · mile 5.35–5.37,Ledgewood Drive,Other Principal Arterial,0.02,0,0,0,0,0,0,7500,7500,12200,12200,287864,0.0
+1155655,Storrs Road · mile 5.37–5.52,Orchard Drive,Other Principal Arterial,0.15,0,0,0,2,1,1,7500,7500,12200,12200,2158980,0.926
+1155656,Storrs Road · mile 5.52–5.64,Longview Drive,Other Principal Arterial,0.12,0,0,0,0,0,0,7500,7500,12200,12200,1727184,0.0
+1060457,Storrs Road · mile 5.64–5.76,Spring Hill Road,Other Principal Arterial,0.12,1,2,0,0,0,1,7500,7500,12200,12200,1727184,1.737
+1159065,Storrs Road · mile 5.76–6.02,Spring Hill Road,Other Principal Arterial,0.26,0,0,0,2,0,0,8900,8900,12300,12300,4026958,0.497
+1159066,Storrs Road · mile 6.02–6.05,Beebe Lane,Other Principal Arterial,0.03,1,0,0,0,0,1,8900,8900,12300,12300,464649,2.152
+1060505,Storrs Road · mile 6.05–6.22,Beebe Lane,Other Principal Arterial,0.17,0,1,1,2,0,1,8900,8900,12300,12300,2633011,1.519
+1060506,Storrs Road · mile 6.22–6.23,Agronomy Road,Other Principal Arterial,0.01,0,0,0,1,0,1,8900,8900,12300,12300,154883,6.456
+1060507,Storrs Road · mile 6.23–6.26,Agronomy Road,Other Principal Arterial,0.03,0,0,0,1,0,1,8900,8900,12300,12300,464649,2.152
+1152916,Storrs Road · mile 6.26–6.60,Agronomy Road,Other Principal Arterial,0.34,1,2,1,1,2,3,8900,8900,12300,12300,5266022,0.949
+1152917,Storrs Road · mile 6.60–6.62,Flaherty Road,Other Principal Arterial,0.02,1,2,0,0,0,0,8900,8900,12300,12300,309766,9.685
+1152918,Storrs Road · mile 6.62–6.68,Flaherty Road,Other Principal Arterial,0.06,0,0,1,0,0,0,8900,8900,12300,12300,929298,1.076
+1152914,Storrs Road · mile 6.68–6.96,Flaherty Road,Other Principal Arterial,0.28,2,1,2,1,3,0,8900,8900,12300,12300,4336724,1.384
+1152915,Storrs Road · mile 6.96–6.99,Flaherty Road,Other Principal Arterial,0.03,1,0,1,0,0,0,8900,8900,12300,12300,464649,4.304
+1060508,Storrs Road · mile 6.99–7.05,Flaherty Road,Other Principal Arterial,0.06,0,0,0,0,1,0,8900,8900,12300,12300,929298,0.0
+1060509,Storrs Road · mile 7.05–7.08,Charles Smith Way,Other Principal Arterial,0.03,0,0,0,0,0,0,8900,8900,12300,12300,464649,0.0
+1060510,Storrs Road · mile 7.08–7.11,Charles Smith Way,Other Principal Arterial,0.03,1,0,0,0,0,0,8900,8900,12300,12300,464649,2.152
+1060511,Storrs Road · mile 7.11–7.14,Charles Smith Way,Other Principal Arterial,0.03,0,1,0,0,0,0,8400,8400,10100,10100,405453,2.466
+1060512,Storrs Road · mile 7.14–7.17,Charles Smith Way,Other Principal Arterial,0.03,0,1,0,0,0,0,8400,8400,10100,10100,405453,2.466
+1060513,Storrs Road · mile 7.17–7.19,Charles Smith Way,Other Principal Arterial,0.02,1,1,0,0,1,1,8400,8400,10100,10100,270302,7.399
+1060514,Storrs Road · mile 7.19–7.20,Charles Smith Way,Other Principal Arterial,0.01,0,0,0,0,0,0,8400,8400,10100,10100,135151,0.0
+1060515,Storrs Road · mile 7.20–7.21,Charles Smith Way,Other Principal Arterial,0.01,0,0,0,0,0,0,8400,8400,10100,10100,135151,0.0
+1060516,Storrs Road · mile 7.21–7.27,Bolton Road,Other Principal Arterial,0.06,0,0,0,2,1,3,8400,8400,10100,10100,810906,2.466
+1060517,Storrs Road · mile 7.27–7.28,Bolton Road,Other Principal Arterial,0.01,0,0,0,0,0,0,8400,8400,10100,10100,135151,0.0
+1060518,Storrs Road · mile 7.28–7.30,Bolton Road,Other Principal Arterial,0.02,0,0,0,0,0,0,8400,8400,10100,10100,270302,0.0
+1060497,Storrs Road · mile 7.30–7.33,Bolton Road,Other Principal Arterial,0.03,0,1,0,0,1,0,8400,8400,10100,10100,405453,2.466
+1060498,Storrs Road · mile 7.33–7.36,Bolton Road,Other Principal Arterial,0.03,0,2,2,1,0,1,8400,8400,10100,10100,405453,12.332
+1060499,Storrs Road · mile 7.36–7.41,Dog Lane,Other Principal Arterial,0.05,1,2,0,1,0,0,9700,9700,13100,13100,832855,4.803
+1060500,Storrs Road · mile 7.41–7.43,Dog Lane,Other Principal Arterial,0.02,0,0,1,3,1,2,9700,9700,13100,13100,333142,12.007
+1060501,Storrs Road · mile 7.43–7.46,Dog Lane,Other Principal Arterial,0.03,0,0,0,1,0,0,9700,9700,13100,13100,499713,2.001
+1060502,Storrs Road · mile 7.46–7.47,Bishop Circle,Other Principal Arterial,0.01,0,0,0,0,0,0,9700,9700,13100,13100,166571,0.0
+1060503,Storrs Road · mile 7.47–7.53,Bishop Circle,Other Principal Arterial,0.06,0,2,1,0,1,1,9700,9700,13100,13100,999426,3.002
+1159070,Storrs Road · mile 7.53–7.54,Oak Hill Road,Other Principal Arterial,0.01,0,0,0,0,0,0,9700,9700,13100,13100,166571,0.0
+1159071,Storrs Road · mile 7.54–7.55,Oak Hill Road,Other Principal Arterial,0.01,0,0,0,0,0,0,9700,9700,13100,13100,166571,0.0
+1060504,Storrs Road · mile 7.55–7.58,Oak Hill Road,Other Principal Arterial,0.03,0,0,0,1,0,0,9700,9700,13100,13100,499713,2.001
+1154116,Storrs Road · mile 7.58–7.69,Willowbrook Road,Other Principal Arterial,0.11,0,0,5,2,1,3,9700,9700,13100,13100,1832281,3.82
+1154117,Storrs Road · mile 7.69–7.72,Willowbrook Road,Other Principal Arterial,0.03,0,0,1,0,0,1,9700,9700,13100,13100,499713,2.001
