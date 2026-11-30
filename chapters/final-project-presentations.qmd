@@ -20,10 +20,8 @@ These instructor-created examples demonstrate the expected project narrative.
 
 ## Accepted Presentations
 
-No final-project presentations have been accepted yet.
-
-Add entries in this form:
-
-| Project | Presenter(s) | Presentation |
+| Project | Presenter | Presentation |
 |:--|:--|:--|
-| Project title | Name(s) | [View the slides](../final/project-name/) |
+| Which roads deserve a closer look around UConn Storrs? | Leo Wang | [View slides][storrs] |
+
+[storrs]: ../final/storrs-crash-screening/
