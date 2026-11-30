@@ -1,0 +1,110 @@
+---
+title: "Which roads deserve a closer look around UConn Storrs?"
+subtitle: "Five years of crashes in Mansfield, Connecticut"
+author: "Leo Wang"
+format:
+  revealjs:
+    slide-number: true
+    embed-resources: true
+    width: 1280
+    height: 720
+bibliography: presentation-sources.bib
+csl: apa.csl
+resources:
+  - atlas/**
+---
+
+## What can crash records tell a driver?
+
+After a basketball game at Gampel Pavilion, you drive from South
+Parking Garage to Big Y. Which stretches of that drive have seen
+the most crashes?
+
+UConn's 2022 transportation plan mapped crashes near campus for
+2017–2021 [@storrsplan]. This study follows **1,808 road crashes**
+across Mansfield in 2021–2025, from town-wide clusters to the roads
+on this drive [@ctcdr; @crashlayer].
+
+## Where did road crashes cluster around Storrs?
+
+<iframe title="Road crash density around UConn Storrs, 2021–2025"
+data-external="1" data-src="atlas/heat.html" width="100%" height="430"
+style="border:0"></iframe>
+
+Brighter areas mark clusters among **1,808 road crashes** in Mansfield.
+Testing each scale on one year at a time, using the other four to
+build the map, favoured **109.9 m**.
+
+## Where did crashes cluster in 2021–2023?
+
+:::: {.columns}
+::: {.column width="52%"}
+![](figures/recurring-areas.png){height=430
+fig-alt="Mansfield early-period areas A to K, with Gampel marked."}
+:::
+::: {.column width="48%"}
+The map ranks **500 m squares** by the number of road crashes
+in **2021–2023**. A tie for tenth place put **11 areas** on the map.
+
+The star marks Gampel Pavilion. Each letter identifies an area
+to follow in the next two years. [@fhwa]
+:::
+::::
+
+## Nine areas ranked near the top again {#annual-area-counts}
+
+:::: {.columns}
+::: {.column width="46%"}
+![](figures/annual-area-counts.png){height=480
+fig-alt="Annual road crash counts for areas A to K, from 2021 to 2025."}
+:::
+::: {.column width="54%"}
+Each row follows the same area for five years. The dashed line
+separates the selection years from the two later years.
+
+**9 of the 11** returned to the top group in 2024–2025.
+Together, the original 11 accounted for **35% of later road crashes**
+(273 of 785). Shifting the grid gave **8–10** repeat areas.
+:::
+::::
+
+## Which crashes belong to this road? {#from-a-map-square-to-a-named-road-section}
+
+![](figures/willowbrook-section.png){height=432
+fig-alt="Parking lot crashes west of CT 195 and eight matched road crashes."}
+
+The orange triangles include crashes in the Manchester Hall parking
+lot. Only the eight crashes matched to the teal section enter its
+five-year count [@cti2026].
+
+## Which section leads per mile driven? {#accounting-for-traffic-changes-the-ranking}
+
+**68 CT 195 sections, 2021–2024.** Conantville led on crash count.
+Bolton led on rate. Its short length (0.03 miles) makes that
+rate sensitive to a single crash.
+
+![](figures/count-and-exposure.png){width=80%
+fig-alt="Conantville leads on count. Bolton leads on rate."}
+
+**One vehicle-mile** is one vehicle travelling one mile.
+The **crash rate** counts matched crashes per million miles driven
+by all vehicles on that section.
+
+
+## Live demo: from South Parking Garage to Big Y {#classroom-trip}
+
+[Open the route website](atlas/index.html#classroom-trip){target="_blank"}
+· Road network [@osm2026]
+
+<iframe title="Interactive route from South Parking Garage to Big Y"
+data-external="1" data-src="atlas/index.html#classroom-trip" width="100%"
+height="465"
+style="border:0"></iframe>
+
+## References {.smaller}
+
+::: {#refs}
+:::
+
+Codex assisted with coding and drafting. Crash counts were checked
+against the source records.

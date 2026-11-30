@@ -1,0 +1,37 @@
+*{box-sizing:border-box}body{margin:0;background:#0b171a;color:#eaf4e9;font:16px/1.45 system-ui,sans-serif}header,footer,main{max-width:1440px;margin:auto}header{padding:19px 4vw;border-bottom:1px solid #33494a;display:flex;align-items:center;justify-content:space-between}header strong{letter-spacing:.1em;font-size:14px}header i{font:700 22px system-ui;padding:1px 7px;background:#baf57a;color:#173127;margin-right:9px}header span,footer{color:#acc0bd;font-size:13px}main{display:grid;grid-template-columns:minmax(245px,31%) 1fr;gap:3vw;padding:32px 4vw}h1{font:600 clamp(44px,5vw,78px)/.93 Georgia,serif;letter-spacing:-.055em;margin:8px 0 18px}h1 em{color:#baf57a}.intro{color:#bccdc8;max-width:30ch}label,small{display:block;font-weight:700;letter-spacing:.13em;font-size:10px;color:#afd1bf;margin:14px 0 6px}input,button{font:inherit}input{width:100%;padding:13px;border:1px solid #526769;border-radius:7px;background:#16272b;color:white}button,a{cursor:pointer}button{color:inherit}.go{margin:13px 0;width:100%;padding:13px;border:0;border-radius:7px;background:#baf57a;color:#12251c;font-weight:700}.examples button,.choices button{border:1px solid #506366;background:#17292c;border-radius:5px;padding:6px 9px;margin:2px}.choices button{display:block;text-align:left;width:100%;font-size:13px}.choices{max-height:185px;overflow:auto}#status{font-size:14px;color:#c3d6cf}a{color:#bef58f}.mapbox{position:relative;border:1px solid #405455;border-radius:14px;overflow:hidden}#map{height:clamp(320px,50vh,560px);background:#132529}.key{position:absolute;bottom:8px;left:8px;z-index:500;background:#101c21ee;color:#e1eee5;padding:5px 9px;border-radius:4px;font-size:11px}.key b{color:#bef58f}.key i{color:#ffad59}.brief{padding:10px 0}h2{font:500 30px Georgia,serif;margin:6px 0 12px}.card{background:#14262a;border:1px solid #30454a;border-inline-start:3px solid var(--accent);border-radius:9px;padding:11px 15px;margin-bottom:7px}.card button{background:none;border:0;padding:0;font-weight:700;text-align:left;color:#f1f6f3}.card p{margin:4px 0;font-size:14px;color:#d8e4dc}footer{border-top:1px solid #33494a;padding:14px 4vw}summary{cursor:pointer}.leaflet-tooltip{font:600 12px system-ui}.leaflet-control-attribution{display:none}@media(max-width:760px){main{display:block;padding:16px}header{padding:13px 16px}header span{display:none}h1 br{display:none}h1 em{margin-left:.12em}h1{font-size:46px}.intro{max-width:none}.mapbox{margin-top:16px}#map{height:350px}}
+select{width:100%;min-height:44px;margin-bottom:6px;padding:8px 10px;border:1px solid #729087;background:#20383b;color:#eff8ed;border-radius:7px;font:600 14px system-ui}optgroup,option{background:#16292c;color:#eff8ed}
+
+
+.rate-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 9px 2px;
+  color: #dce6e4;
+  font-size: 13px;
+}
+.rate-key strong, .rate-key small { flex-basis: 100%; }
+.rate-key strong { font-size: 13px; }
+.rate-key small { margin: 0; color: #afc1c1; font: inherit; font-size: 12px; letter-spacing: normal; }
+#rate-scale, .map-symbols { display: contents; }
+#rate-scale span, .map-symbols span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+#rate-scale span::before, .unrated-key::before {
+  content: ""; width: 16px; height: 3px;
+  border-radius: 2px; background: var(--band, #a2adb8);
+}
+.intersection-key::before {
+  content: ""; width: 7px; height: 7px;
+  border: 2px solid #a4e9ff; border-radius: 50%; background: #16313b;
+}
+
+:focus-visible {outline:2px solid #a9dfa6;outline-offset:3px}
+select:hover,input:hover {border-color:#94aaa3}
+.go:hover {background:#cbfa98}
+.mapbox {box-shadow:0 8px 24px #04101444}
+.mapbox .leaflet-bar {border:1px solid #657a7e;border-radius:8px;overflow:hidden}
+.mapbox .leaflet-bar a {background:#15272c;color:#f4faf7;border-color:#43575b}
+.mapbox .leaflet-bar a:hover {background:#253b40}
+#cards details > summary {padding:8px 0;color:#cadbd5;font-weight:600;font-size:14px}
+.card button:hover {text-decoration:underline;text-underline-offset:3px}
+.rate-key {border-bottom:1px solid #293d40}
