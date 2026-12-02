@@ -12,6 +12,7 @@ prediction, dimension reduction, clustering, and supervised learning.
 | [Naive Bayes](../topic/nick-tria-naive-bayes/) | Nicholas Tria | Classification |
 | [Perfect Separation in Logistic Regression](../topic/morissette-separation/) | Carter Morissette | Limits of logistic regression. |
 | [Random Forest](../topic/sadie-bucco-random-forest/) | Sadie Bucco | Ensemble Classification. |
+| [Gradient Boosting](../topic/kiani-gradient-boosting/) | Ismail Kiani | Sequential ensemble learning for regression. |
 The decision-tree presentation fits a small classifier using request fields
 available at creation, compares it with a majority baseline, and explains
 why accuracy alone can hide missed Illegal Parking requests.
@@ -26,8 +27,14 @@ cutoff splits the outcomes perfectly, so logistic regression has no finite
 best slope. It shows the warning signs, then compares a ridge penalty and
 merged categories as fixes and previews Firth's method.
 
+
 The random forest presentation introduces random forest and explains how it
 improves on single decision trees through bootstrapping and feature
 subsampling. It walks through a classification example in Python using NYC 311
 Service Request data, covering evaluation metrics and grid search tuning, and
 closes with the method's key limitations.
+
+The gradient boosting presentation explains how decision trees
+sequentially correct prediction errors. It demonstrates the method
+using real data from 442 diabetes patients and shows how one
+boosting iteration reduces training mean squared error by 20.88%.

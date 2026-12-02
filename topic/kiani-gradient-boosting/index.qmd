@@ -1,0 +1,459 @@
+
+---
+title: "Gradient Boosting"
+subtitle: "How Simple Models Learn from Their Mistakes"
+author: "Ismail Kiani"
+date: 2026-11-18
+date-format: "MMMM D, YYYY"
+format:
+  revealjs:
+    theme: simple
+    background-color: "#FFFFFF"
+    foreground-color: "#1F2937"
+    css: custom.css
+    slide-number: true
+    transition: fade
+    width: 1280
+    height: 720
+    margin: 0.05
+    footer: "Introduction to Data Science | STAT 3255/5255"
+execute:
+  enabled: false
+bibliography: references.bib
+---
+
+
+## About Me
+
+- Ismail Kiani
+- Originally from Pakistan; moved to the United States in 2019
+- Bachelor of Science in Statistics, Minor in Mathematics
+- Academic interests include statistics, machine learning, and data analysis
+- Hobbies include cricket, hiking, traveling, and exploring different cuisines
+
+
+
+
+## What Is Gradient Boosting?
+
+**Gradient Boosting** is a supervised machine learning method that builds a strong predictive model by adding simple models sequentially, usually small decision trees. [@friedman2001boosting]
+
+![](assets/boosting_workflow.svg){width=65%}
+
+### How It Works
+
+- **Start:** Make an initial prediction.
+- **Identify errors:** Calculate the negative gradient of the loss function.
+- **Fit:** Train a new tree to predict those corrections.
+- **Update:** Add the tree's predictions using a learning rate.
+- **Repeat:** Continue adding trees to improve the model.
+
+**In our squared-error regression example, the corrections are residuals: actual minus predicted values.**
+
+
+::: notes
+Explain that it belongs to supervised learning and is famous because it often gives high predictive accuracy.
+:::
+
+## Why Not Just One Decision Tree?
+
+A single decision tree is easy to interpret, but it has limitations.
+
+### Limitations
+
+- **Underfitting:** A shallow tree may miss important patterns.
+- **Overfitting:** A very deep tree may learn noise.
+- **Instability:** Small changes in the data can produce a different tree.
+
+### How Gradient Boosting Helps
+
+- Builds many small trees **sequentially**.
+- Each new tree improves the current model's predictions.
+- Uses a **learning rate** to control the size of corrections.
+
+**Key Idea:** Instead of relying on one tree, Gradient Boosting combines many trees that learn step by step.
+
+
+## Step 1: Calculate Prediction Errors
+
+Using data from 442 diabetes patients, we predict disease progression after one year based on BMI.
+
+$$
+\text{Residual} = y - \hat{y}
+$$
+
+
+::: {.columns}
+
+::: {.column width="48%"}
+
+### Residual Errors
+
+![](assets/step1_residuals.png){width=100%}
+
+:::
+
+::: {.column width="52%"}
+
+### Python Demonstration
+
+```{.python}
+
+import numpy as np
+from sklearn.datasets import load_diabetes
+data = load_diabetes(scaled=False)
+X = data.data[:, [2]]
+y = data.target
+prediction = np.full(len(y), y.mean())
+errors = y - prediction
+print(round(y.mean(), 2))
+print(np.round(errors[:6], 2))
+```
+**Output:**
+
+Initial prediction: 152.13
+
+First six residuals: `[-1.13, -77.13, -11.13, 53.87, -17.13, -55.13]`
+:::
+
+:::
+
+**Main Idea:** Identify where the current model makes mistakes.
+
+
+---
+
+
+## Step 2: Fit a Tree to the Errors
+
+A small decision tree learns patterns in the residual errors.
+
+::: {.columns}
+
+::: {.column width="48%"}
+
+### Decision Tree
+
+![](assets/step2_tree.png){width=100% height=350px}
+:::
+
+::: {.column width="52%"}
+
+
+```{.python}
+from sklearn.tree import DecisionTreeRegressor
+
+tree = DecisionTreeRegressor(
+    max_depth=1,
+    random_state=2026
+)
+
+tree.fit(X, errors)
+corrections = tree.predict(X)
+
+print(np.round(corrections[:6], 2))
+```
+
+**Output (first six patients):**
+
+`[52.64, -31.36, 52.64, -31.36, -31.36, -31.36]`
+
+
+:::
+
+:::
+
+**Main Idea:** The tree learns corrections to the current predictions.
+
+---
+
+
+## Step 3: Add the Corrections
+
+The new tree's predictions are added to the current model
+using a learning rate.
+
+$$
+F_{\text{new}}(x) = F_{\text{old}}(x) + \eta h(x)
+$$
+
+::: {.columns}
+
+::: {.column width="48%"}
+
+### Updated Prediction
+
+![](assets/step3_predictions.png){width=100%}
+:::
+
+::: {.column width="52%"}
+
+### Python Demonstration
+
+```{.python}
+learning_rate = 0.5
+
+new_prediction = (
+    prediction + learning_rate * corrections
+)
+
+print(np.round(new_prediction[:6], 2))
+```
+
+**Output (first six patients):**
+
+`[178.45, 136.45, 178.45, 136.45, 136.45, 136.45]`
+
+**Training MSE:** 5929.88 → 4691.84
+
+**Error reduction: 20.88%**
+:::
+
+:::
+
+**Main Idea:** The model improves predictions by adding
+part of the correction from the new tree.
+
+
+## 2026 EPA Fuel Economy Dataset
+
+**Data Source:** U.S. Environmental Protection Agency (EPA)
+and U.S. Department of Energy (DOE)
+
+**Dataset:** 840 selected gasoline-powered vehicles from model year 2026.
+
+::: {.columns}
+
+::: {.column width="50%"}
+
+### Input Features
+
+- Engine displacement (liters)
+- Number of cylinders
+- Transmission type
+- Drive type (2WD or 4WD)
+- Vehicle class (SUV, sedan, etc.)
+
+:::
+
+::: {.column width="50%"}
+
+### What Are We Predicting?
+
+**Target Variable:** Combined fuel economy (`comb08`)
+
+**Unit:** Miles per gallon (MPG)
+
+**Research Question:**
+
+Can Gradient Boosting accurately predict vehicle fuel efficiency
+using vehicle characteristics?
+
+:::
+
+:::
+
+**Machine Learning Method:** Gradient Boosting Regression
+
+**Source:** [EPA Fuel Economy Data](https://www.fueleconomy.gov/feg/download.shtml) [@epa-fuel-economy]
+
+## Data Preparation and Model Settings
+
+### Dataset Selection
+- 840 gasoline-powered vehicles from model year 2026
+- Removed records with missing or invalid combined MPG
+
+### Data Split
+- Training: 504 vehicles (60%)
+- Validation: 168 vehicles (20%)
+- Testing: 168 vehicles (20%)
+
+### Model Settings
+- Decision Tree: maximum depth = 3
+- Random Forest: 300 trees, maximum depth = 3
+- Gradient Boosting: learning rate = 0.05, maximum depth = 3
+- Selected boosting stages: 279 (using validation MSE)
+
+**Random seed:** 2026
+
+**Implementation:** Scikit-learn's GradientBoostingRegressor [@sklearn-gb].
+
+## Model Performance: 2026 EPA Data
+
+We compared three machine learning models on the same test set.
+
+| Model | RMSE (MPG) | R-Squared |
+|---|---:|---:|
+| Decision Tree | 4.53 | 0.632 |
+| Random Forest | 3.83 | 0.736 |
+| **Gradient Boosting** | **2.78** | **0.862** |
+
+### Random Forest vs. Gradient Boosting
+
+- **Random Forest:** Builds trees independently and averages their predictions.
+- **Gradient Boosting:** Builds trees sequentially; each new tree corrects the current model's errors.
+
+### Key Findings
+
+- **Gradient Boosting:** Lowest RMSE (2.78 MPG) and highest R² (0.862).
+- **Improvement:** Approximately 39% lower RMSE than a single Decision Tree.
+
+**Evaluation:** 168 held-out test vehicles.
+
+**Model Selection:** 279 boosting stages selected using
+validation error.
+
+
+
+
+## Actual vs. Predicted Fuel Economy
+
+**2026 EPA Data — Gradient Boosting Regression**
+
+::: {.columns}
+
+::: {.column width="62%"}
+
+![](assets/actual_vs_predicted.png){height=400px}
+
+:::
+
+::: {.column width="38%"}
+
+
+### How to Interpret
+
+- Each dot represents a vehicle in the test set.
+- The diagonal line represents a perfect prediction.
+- Points closer to the line have smaller errors.
+- Some high-MPG vehicles show larger errors.
+
+### Model Performance
+
+- **RMSE:** 2.78 MPG
+- **R²:** 0.862
+
+:::
+
+:::
+
+
+## Prediction Error Across Boosting Stages
+
+**2026 EPA Data — Gradient Boosting Regression**
+
+::: {.columns}
+
+::: {.column width="62%"}
+
+![](assets/staged_mse.svg){height=400px}
+
+:::
+
+::: {.column width="38%"}
+
+### How to Interpret
+
+- Each boosting stage adds another decision tree.
+- Validation MSE measures prediction error on validation data.
+- Lower validation MSE indicates smaller squared errors.
+- The lowest validation error occurred at **stage 279**.
+
+### Key Takeaway
+
+We selected **279 boosting stages** using validation data.
+
+The test set was reserved for final model evaluation.
+
+
+:::
+
+:::
+
+
+## Feature Importance: 2026 EPA Data
+
+**Which vehicle characteristics influence MPG predictions?**
+
+::: {.columns}
+
+::: {.column width="62%"}
+
+![](assets/feature_importance.svg){height=400px}
+:::
+
+::: {.column width="38%"}
+
+### How to Interpret
+
+- Feature importance describes contribution to the
+  trained model's predictions.
+- Higher values indicate greater importance.
+- Engine displacement is the most important individual
+  feature in this model.
+
+### Important Limitation
+
+Feature importance reflects predictive contribution,
+not a cause-and-effect relationship.
+
+Correlated features can affect importance scores.
+
+### Key Takeaway
+
+Engine displacement was the most important individual feature
+in this model for predicting MPG.
+:::
+
+:::
+
+
+## Key Takeaways
+
+- Gradient Boosting combines many small decision trees
+  to create a stronger predictive model.
+
+- Each new tree learns from errors made by the current model.
+
+- The learning rate controls how much each tree
+  contributes to the prediction.
+
+- In our 2026 EPA analysis, Gradient Boosting
+  performed better than a single Decision Tree.
+
+### Our Results
+
+**RMSE:** 2.78 MPG | **R²:** 0.862
+
+**Main Takeaway:** Small improvements, added step by step,
+can produce a powerful predictive model.
+
+
+## Real-World Applications of Gradient Boosting
+
+Gradient Boosting is widely used for prediction
+and decision-making across different industries.
+
+- **Finance:** Credit risk and loan default prediction
+- **Healthcare:** Disease risk and patient outcome prediction
+- **Retail:** Customer behavior and sales forecasting
+- **Transportation:** Travel demand and fuel efficiency
+- **Energy:** Electricity consumption forecasting
+
+### Why Is It Useful?
+
+Gradient Boosting can capture complex relationships
+in data and produce accurate predictions.
+
+
+## References
+
+::: {#refs}
+:::
+
+
+### AI Assistance Disclosure
+
+ChatGPT (OpenAI) was used to assist with slide organization,
+layout, and formatting. The presentation content and analysis
+were reviewed by the presenter.
