@@ -1,0 +1,154 @@
+---
+title: "Business Taxes and Business Growth"
+subtitle: "A Comparison of Connecticut, New Jersey, and New York"
+author: "Daniel Kelly"
+format:
+  revealjs:
+    slide-number: true
+    preview-links: auto
+    theme: simple
+jupyter: python3
+---
+
+## Research Question
+
+How are corporate income tax rates related to
+business growth in Connecticut, New Jersey,
+and New York?
+
+- Business taxes are an important part of state policy.
+- Lower taxes are often viewed as a way to attract businesses.
+- This project examines whether the data supports that idea.
+
+## Data Sources
+
+**Bureau of Labor Statistics (BLS)**
+
+- Quarterly Census of Employment and Wages (QCEW).
+- Annual average private-sector establishment counts.
+- Data collected from 2019 through 2023.
+
+**Corporate Income Tax Rates**
+
+- Top statutory corporate income tax rates.
+- Includes applicable statewide corporate tax surcharges.
+- Tax data covers 2020 through 2023.
+
+## Data Preparation
+
+- Selected Connecticut, New Jersey, and New York.
+- Calculated annual percentage growth in establishments.
+- Combined business growth and tax rates by state and year.
+- Final dataset contains 12 state-year observations.
+
+The 2019 establishment counts were used to calculate
+growth for 2020.
+
+## Calculating Business Growth
+
+$$
+Growth = \frac{E_t-E_{t-1}}{E_{t-1}}\times100
+$$
+
+Where $E_t$ is the number of establishments in the current year.
+
+```{python}
+#| echo: true
+import pandas as pd
+
+business = pd.read_csv("data/business_establishments.csv")
+business = business.sort_values(["State", "Year"])
+
+business["Growth_Rate"] = (
+    business.groupby("State")["Establishments"]
+    .pct_change() * 100
+)
+```
+
+## Combining the Data
+
+```{python}
+#| echo: true
+taxes = pd.read_csv("data/corporate_tax_rates.csv")
+
+data = business.merge(taxes, on=["Year", "State"])
+
+data[["Year", "State", "Growth_Rate", "Tax_Rate"]].head()
+```
+
+## Annual Business Growth
+
+![](figures/annual_growth.png){width=85%}
+
+## Average Business Growth
+
+![](figures/average_growth.png){width=85%}
+
+## Summary Statistics
+
+| State | Average Tax Rate | Average Growth |
+|---|---:|---:|
+| Connecticut | 8.25% | 4.75% |
+| New Jersey | 11.50% | 3.70% |
+| New York | 7.06% | 2.12% |
+
+- Connecticut had the highest average growth.
+- New Jersey had the highest corporate tax rate.
+- New York had the lowest tax rate and growth rate.
+
+## Correlation Analysis
+
+Pearson correlation measures the strength and direction
+of a linear relationship between two variables.
+
+```{python}
+#| echo: true
+correlation = data["Tax_Rate"].corr(data["Growth_Rate"])
+
+print(round(correlation, 4))
+```
+
+The result shows a weak positive linear relationship
+between corporate tax rates and business growth.
+
+## Taxes vs. Business Growth
+
+![](figures/tax_vs_growth.png){width=85%}
+
+## Key Findings
+
+- All three states experienced positive establishment growth.
+- Connecticut had the strongest average annual growth.
+- New York had the lowest tax rate but the slowest growth.
+- The data does not show a strong negative relationship
+  between corporate tax rates and business growth.
+
+## Limitations
+
+- Only three states and four years were analyzed.
+- Tax rates changed very little during this period.
+- COVID-19 and economic recovery may have affected growth.
+- Top corporate tax rates do not apply to every business.
+- Establishments are business locations, not necessarily
+  separate companies.
+- Correlation does not establish causation.
+
+## Conclusion
+
+This small dataset does not support a strong negative
+relationship between corporate tax rates and business growth.
+
+Other factors, such as labor markets, operating costs,
+and economic conditions, may also influence growth.
+
+Future research could include more states, more years,
+and additional economic variables.
+
+## References
+
+- [BLS: QCEW Annual Data Files](https://www.bls.gov/cew/downloadable-data-files.htm)
+- [Connecticut: Corporate Tax Surcharge History](https://cga.ct.gov/2022/rpt/pdf/2022-R-0019.pdf)
+- [Connecticut: 2023 Surcharge Extension](https://portal.ct.gov/drs/miscellaneous-taxes/other-tax-page/state-tax-developments/2023-developments)
+- [Tax Foundation: 2021 State Tax Changes](https://taxfoundation.org/research/all/state/2021-state-tax-changes/)
+- [Tax Foundation: 2023 Corporate Tax Rates](https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets-2023/)
+- [New York: 2021 Corporate Tax Changes](https://www.tax.ny.gov/legal/2021/pit-corp-changes.htm)

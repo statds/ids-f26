@@ -20,7 +20,9 @@ These instructor-created examples demonstrate the expected project narrative.
 
 ## Accepted Presentations
 
-No final-project presentations have been accepted yet.
+| Project | Presenter(s) | Presentation |
+|:--|:--|:--|
+| Business Taxes and Business Growth | Daniel Kelly | [View the slides](../final/kelly-business-taxes/) |
 
 Add entries in this form:
 
