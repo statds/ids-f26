@@ -43,11 +43,9 @@ function showSections(path,pts){
  summary.textContent=matches.length+' reviewed road sections · view in travel order';panel.append(summary);$('cards').append(panel);
  for(const [s,steps] of matches){
   const card=document.createElement('div');card.className='card';card.style.setProperty('--accent',rateBand(s.rate).colour);const btn=document.createElement('button'),p=document.createElement('p');
-  btn.textContent=s.label+' ↗';btn.onclick=()=>map.setView(pts[steps[Math.floor(steps.length/2)]],16);
+  btn.textContent=s.label+' ↗';btn.onclick=()=>focusSection(pts[steps[Math.floor(steps.length/2)]]);
   p.textContent='Near '+s.near+'. Full section: '+s.total+' matched crashes across '+s.years+' years, including '+s.harm+' involving injury or death. Average daily traffic in 2024: '+s.aadt.toLocaleString('en-US')+' vehicles. '+rateText(s);
   card.append(btn,p);panel.append(card);
   for(const j of steps)L.polyline([pts[j-1],pts[j]],{weight:6,color:rateBand(s.rate).colour}).bindTooltip(s.label+' · '+rateBand(s.rate).label+' · '+s.rate.toFixed(2)+' per million vehicle-miles').addTo(foreground);
  }
 }
-
-

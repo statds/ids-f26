@@ -10,11 +10,12 @@ trafficPanel.innerHTML=`<div class="traffic-head"><strong>CT 195 · Traffic volu
 <div id="traffic-map"></div><div class="traffic-stats"><b></b><span></span></div>
 <div class="traffic-step"><button aria-label="Previous section">←</button><select aria-label="CT 195 section"></select><button aria-label="Next section">→</button></div>
 <p>Choose a section to zoom in. Brighter blue shows more vehicles per day. Crash rates cover selected Mansfield sections only.</p>
-<a href="https://gis.cti.uconn.edu/arcgis/rest/services/CTI/Streetlight_AADT/FeatureServer/4" target="_blank" rel="noopener">CTI State Segments · CTDOT annual average daily traffic ↗</a>`;
+<a href="https://gis.cti.uconn.edu/arcgis/rest/services/CTI/Streetlight_AADT/FeatureServer/4" target="_blank" rel="noopener noreferrer">CTI State Segments · CTDOT annual average daily traffic ↗</a>`;
 document.body.append(trafficPanel);
 const [scope,year,picker]=trafficPanel.querySelectorAll('select');
 const [closeTraffic,prevTraffic,nextTraffic]=trafficPanel.querySelectorAll('button');
 const trafficMap=L.map('traffic-map',{attributionControl:false,zoomSnap:.25,preferCanvas:true});
+creditRoadMap(trafficMap);
 trafficMap.zoomControl.setPosition('topright');
 const trafficGroup=L.layerGroup().addTo(trafficMap);
 const trafficRoads=L.layerGroup().addTo(trafficMap);

@@ -1,6 +1,18 @@
-const {coords,ways,places,areas,hits}=atlas;
+const {coords,ways,places}=atlas;
 const $=id=>document.getElementById(id);
 const map=L.map('map',{preferCanvas:true,attributionControl:false}).setView([41.80,-72.245],13);
+function creditRoadMap(m){
+ const credit=L.control.attribution({prefix:false}).addTo(m);
+ credit.addAttribution('<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>');
+}
+creditRoadMap(map);
+function showMapOnPhone(){
+ if(matchMedia('(max-width:760px)').matches) $('map').scrollIntoView({block:'center'});
+}
+function focusSection(loc){
+ map.setView(loc,16);
+ showMapOnPhone();
+}
 let previewBounds;
 const foreground=L.layerGroup().addTo(map);
 const graph=coords.map(()=>[]), rad=Math.PI/180;
@@ -34,6 +46,7 @@ const text=p=>p[0]+(p[1]?' · '+p[1]:'');
 const norm=s=>s.toLowerCase().replaceAll('’',"'").trim();
 function search(q){
  q=norm(q);if(!q)return [];
+ if(/^philips? e\.?(?: (?:austin|building|austin building))?$/.test(q))q='philip e. austin building';
  return places.filter(p=>norm(text(p)).includes(q)).sort((a,b)=>
  Number(norm(b[0]).startsWith(q))-Number(norm(a[0]).startsWith(q))||a[0].length-b[0].length).slice(0,9);
 }
@@ -47,7 +60,7 @@ for(const k of ['a','b']){
 }
 function card(label,body,loc,accent='#a4e9ff'){
  const block=document.createElement('div');block.className='card';block.style.setProperty('--accent',accent);
- const btn=document.createElement('button');btn.textContent=label+' ↗';btn.onclick=()=>map.setView(loc,16);
+ const btn=document.createElement('button');btn.textContent=label+' ↗';btn.onclick=()=>focusSection(loc);
  const copy=document.createElement('p');copy.textContent=body;block.append(btn,copy);$('cards').append(block);
 }
 function render(){
@@ -77,8 +90,7 @@ function render(){
  $('nav').href='https://www.google.com/maps/dir/?'+new URLSearchParams({api:1,origin:a.join(','),destination:b.join(','),travelmode:'driving'});$('nav').hidden=false;
  }catch(e){$('status').textContent=e.message}
 }
-document.querySelector('form').onsubmit=e=>{e.preventDefault();render()};
-const home=places.find(p=>p[0]==='Whitney Hall'&&p[1].includes('1346'));
+document.querySelector('form').onsubmit=e=>{e.preventDefault();render();if(!$('nav').hidden)showMapOnPhone()};
 const storrsNodes=new Set(ways.filter(w=>w[1]==='Storrs Road').flatMap(w=>w[0]));
 const reviewed=[
  {label:'Dog Lane', street:'Dog Lane', center:[41.804717,-72.244], count:5},
@@ -89,11 +101,15 @@ for(const site of reviewed){
   .filter(id=>storrsNodes.has(id)&&metres(coords[id],site.center)<100));
 }
 buildMenus();
-const classroomTrip=location.hash==='#classroom-trip';
-select('a',classroomTrip ? places.find(p=>p[0]==='South Parking Garage') : home);
-select('b',classroomTrip ? places.find(p=>p[0]==="Big Y"&&p[1]==="141B Storrs Road") :
- places.find(p=>p[0]==='CVS Pharmacy'&&p[1]==='8 Royce Circle'));
+function loadPreset(){
+const fromClass=location.hash==='#austin-mcd';
+select('a',places.find(p=>p[0]===(fromClass?'Philip E. Austin Building':'Downtown Storrs Parking Garage')));
+select('b',places.find(p=>fromClass?p[0]==="McDonald's"&&p[1]==='118 Storrs Road':
+ p[0]==='CVS Pharmacy'&&p[1]==='Middle Turnpike'));
 render();
+}
+loadPreset();
+window.addEventListener('hashchange',loadPreset);
 if (document.documentElement.classList.contains('slide-demo')) {
   new ResizeObserver(() => {
     map.invalidateSize({animate:false});

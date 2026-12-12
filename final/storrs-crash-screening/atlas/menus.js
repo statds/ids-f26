@@ -25,6 +25,7 @@ const menuGroups = {
     ["🏥", "Urgent care", "UConn Health Urgent Care"]
   ],
   "Campus & community": [
+    ["🏫", "Academic buildings", "Philip E. Austin Building"],
     ["📚", "Libraries", "Homer D. Babbidge Library|Mansfield Public Library"],
     ["🎓", "Student union", "Student Union"],
     ["🤝", "Community centres", "Mansfield Community Center"]
