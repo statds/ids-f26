@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Road crash density around UConn Storrs</title>
+<link rel="stylesheet" href="leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px system-ui;color:#fff}
+#local,#google{position:absolute;inset:0;background:#142d35}
+.tools,.legend{position:absolute;z-index:1000;background:#122930ef;
+border-radius:7px;padding:8px 12px}.tools{top:10px;right:12px}
+.legend{bottom:26px;left:12px}.bar{display:inline-block;width:78px;
+height:9px;background:linear-gradient(90deg,#191728,#85245c,#ed642c,#fcffa4)}
+button,input{font:inherit}button{cursor:pointer}.place{color:white;
+background:#17343be5;border:0;box-shadow:none;font-weight:650}
+</style>
+<div id="local"></div><div id="google" hidden></div>
+<div class="legend">Road crash density &nbsp; Low <i class="bar"></i> High</div>
+<div class="tools"><button id="toggle">Show on Google Maps</button>
+<form hidden id="setup"><label>Maps API key <input id="key" type="password"
+autocomplete="off" required></label> <button>Connect</button></form>
+<span id="status" role="status"></span></div>
+<script src="leaflet.js"></script><script src="atlas.js"></script>
+<script>
+const bounds={west:-72.31679425750349,east:-72.15633775942258,
+south:41.7280577067969,north:41.8362195188867};
+const local=L.map('local',{preferCanvas:true,scrollWheelZoom:false})
+.setView([41.805,-72.25],14);
+local.attributionControl.addAttribution('Roads © OpenStreetMap contributors');
+for(const [ids,name,one,type] of atlas.ways){
+ const major=['primary','secondary','trunk'].includes(type);
+ L.polyline(ids.map(i=>atlas.coords[i]),{weight:major?3:1,
+ color:major?'#9eafb0':'#49636c',interactive:false}).addTo(local)
+}
+L.imageOverlay('heat-road.png',[[bounds.south,bounds.west],
+[bounds.north,bounds.east]],{opacity:1}).addTo(local).bringToFront();
+const campus=[41.8053,-72.254];
+L.circleMarker(campus,{radius:4,color:'white',weight:2,fillOpacity:1})
+.addTo(local).bindTooltip('Gampel Pavilion · UConn Storrs',
+{permanent:true,className:'place',direction:'left'});
+const el=id=>document.getElementById(id);
+el('toggle').onclick=()=>{el('setup').hidden=!el('setup').hidden};
+function failure(){el('google').hidden=true;el('local').hidden=false;
+ el('status').textContent='Google Maps unavailable. Local road map shown.';
+ el('toggle').hidden=false;el('setup').hidden=true;local.invalidateSize()}
+window.gm_authFailure=failure;
+window.startHeatMap=()=>{
+ const c=local.getCenter();el('google').hidden=false;
+ const map=new google.maps.Map(el('google'),{center:{lat:c.lat,lng:c.lng},
+ zoom:local.getZoom(),mapTypeControl:false,streetViewControl:false,
+ fullscreenControl:false});
+ new google.maps.GroundOverlay(new URL('heat-road.png',location.href).href,
+ bounds,{map,clickable:false,opacity:0.94});
+ el('local').hidden=true;el('status').textContent='';
+ el('toggle').hidden=true;el('setup').hidden=true;
+};
+el('setup').onsubmit=e=>{e.preventDefault();const s=document.createElement('script');
+ s.src='https://maps.googleapis.com/maps/api/js?callback=startHeatMap&key='+
+ encodeURIComponent(el('key').value.trim());s.onerror=failure;
+ el('key').value='';el('setup').hidden=true;
+ el('status').textContent='Connecting…';document.head.append(s)};
+</script></html>
