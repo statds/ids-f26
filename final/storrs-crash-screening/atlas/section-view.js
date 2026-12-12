@@ -16,10 +16,11 @@ for(const band of rateBands){
  rateScale.append(item);
 }
 const benchmark=document.createElement('small');
-benchmark.textContent='Corridor average: '+corridorReferenceRate.toFixed(2)+' · Elevated ≥ average · Higher ≥ 2× average';
+benchmark.textContent='Mansfield CT 195 average: '+corridorReferenceRate.toFixed(2)+' · Elevated ≥ average · Higher ≥ 2× average';
 rateScale.parentElement.append(benchmark);
 function rateText(section){
- return rateBand(section.rate).label+' · '+section.rate.toFixed(2)+' matched crashes per million vehicle-miles ('+section.matched4+' crashes / '+section.vmt4.toLocaleString('en-US')+' vehicle-miles, 2021–2024).';
+ const sensitivity=section.matched4 <= 5 ? ' Based on '+section.matched4+' matched crashes. One additional crash would raise this rate by '+(1e6/section.vmt4).toFixed(2)+'.' : '';
+ return rateBand(section.rate).label+' · '+section.rate.toFixed(2)+' matched crashes per million vehicle-miles ('+section.matched4+' crashes / '+section.vmt4.toLocaleString('en-US')+' vehicle-miles, 2021–2024).'+sensitivity;
 }
 function showSections(path,pts){
  const edges=new Map();

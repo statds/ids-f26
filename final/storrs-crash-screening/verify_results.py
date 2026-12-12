@@ -22,15 +22,19 @@ sections = read("ct195-segment-audit.csv")
 def crashes(r, last):
     return sum(int(r[f"crashes_{y}"]) for y in range(2021, last + 1))
 
-assert len(sections) == 68
-assert sum(crashes(r, 2025) for r in sections) == 170
-leader = max(sections, key=lambda r: crashes(r, 2025))
-assert leader["nearest_cross_street"] == "Conantville Road"
-assert (crashes(leader, 2025), int(leader["harm_5y"])) == (13, 7)
+assert len(sections) == 118
+for row in sections:
+    miles = sum(int(row[f"AADT_{year}"]) * (366 if year == 2024 else 365)
+                for year in range(2021, 2025)) * float(row["miles"])
+    assert abs(miles - float(row["vehicle_miles_4y"])) <= 0.501
+
 def rate(r):
     return crashes(r, 2024) * 1_000_000 / float(r["vehicle_miles_4y"])
 
+leader = max(sections, key=lambda r: crashes(r, 2024))
 highest = max(sections, key=rate)
+assert leader["nearest_cross_street"] == "Middle Turnpike"
 assert highest["nearest_cross_street"] == "Bolton Road"
-assert (round(rate(leader), 2), round(rate(highest), 2)) == (2.75, 12.33)
-print("Grid recurrence, corridor totals, and exposure comparisons verified.")
+assert (crashes(leader, 2024), crashes(highest, 2024)) == (18, 5)
+assert (round(rate(leader), 2), round(rate(highest), 2)) == (1.78, 12.33)
+print("Verified grid recurrence, 118 section exposures and both rankings.")

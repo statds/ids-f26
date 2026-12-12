@@ -10,7 +10,7 @@ https://www.ctcrash.uconn.edu/
 
 The CTI Streetlight_AADT service, layer 4, supplies section IDs,
 geometry, functional class, mileposts, miles and annual average daily
-traffic (vehicles/day). Analysis checked November 28, 2026. The
+traffic (vehicles/day). Expanded December 12, 2026 to 118 Mansfield sections (CTI TownId 77, miles 1.01–11.86). The separate traffic viewer covers all 172 CT 195 sections, including 160 in Tolland County. The
 four-year exposure total sums annual traffic times calendar days times
 section length. The 2025 crash count contributes to five-year screening.
 
@@ -25,7 +25,5 @@ redistribution terms for raw CT records have not been established.
 Routing uses local OpenStreetMap network and place data under ODbL.
 https://www.openstreetmap.org/copyright
 
-grid-counts.csv gives 2021–2023 and 2024–2025 road-crash totals per
-500 m square. Run python verify_results.py from the presentation
-root to check the recurrence, corridor counts and exposure comparison.
-The matching sensitivity analysis used the original incident locations.
+grid-counts.csv gives road crash totals by 500 m square for 2021–2023 and 2024–2025.
+Run `python verify_results.py` from the presentation directory to verify grid counts and the 2021–2024 section comparison.

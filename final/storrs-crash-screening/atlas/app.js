@@ -1,6 +1,7 @@
 const {coords,ways,places,areas,hits}=atlas;
 const $=id=>document.getElementById(id);
 const map=L.map('map',{preferCanvas:true,attributionControl:false}).setView([41.80,-72.245],13);
+let previewBounds;
 const foreground=L.layerGroup().addTo(map);
 const graph=coords.map(()=>[]), rad=Math.PI/180;
 const metres=(a,b)=>Math.hypot((a[0]-b[0])*111100,(a[1]-b[1])*82900);
@@ -70,7 +71,8 @@ function render(){
  }
  if(!$('cards').children.length)$('cards').textContent='No reviewed section or junction matched this route. Coverage is limited.';
  for(const [c,label] of [[pts[0],'A'],[pts.at(-1),'B']])L.circleMarker(c,{radius:5,color:'white',fillColor:'#173e38',fillOpacity:1}).bindTooltip(label,{permanent:true}).addTo(foreground);
- map.fitBounds(route.getBounds(),{padding:[32,32],maxZoom:16});$('title').textContent=chosen.a[0]+' → '+chosen.b[0];
+ previewBounds=route.getBounds();
+ map.fitBounds(previewBounds,{padding:[32,32],maxZoom:16});$('title').textContent=chosen.a[0]+' → '+chosen.b[0];
  $('status').textContent='';
  $('nav').href='https://www.google.com/maps/dir/?'+new URLSearchParams({api:1,origin:a.join(','),destination:b.join(','),travelmode:'driving'});$('nav').hidden=false;
  }catch(e){$('status').textContent=e.message}
@@ -92,3 +94,9 @@ select('a',classroomTrip ? places.find(p=>p[0]==='South Parking Garage') : home)
 select('b',classroomTrip ? places.find(p=>p[0]==="Big Y"&&p[1]==="141B Storrs Road") :
  places.find(p=>p[0]==='CVS Pharmacy'&&p[1]==='8 Royce Circle'));
 render();
+if (document.documentElement.classList.contains('slide-demo')) {
+  new ResizeObserver(() => {
+    map.invalidateSize({animate:false});
+    if (previewBounds) map.fitBounds(previewBounds, {padding:[24,24],animate:false,maxZoom:16});
+  }).observe(document.getElementById('map'));
+}

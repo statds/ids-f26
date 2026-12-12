@@ -14,90 +14,171 @@ resources:
   - atlas/**
 ---
 
-## What can crash records tell a driver?
+## About me
 
-After a basketball game at Gampel Pavilion, you drive from South
-Parking Garage to Big Y. Which stretches of that drive have seen
-the most crashes?
+**Sophomore double majoring in Economics and Psychology**
 
-UConn's 2022 transportation plan mapped crashes near campus for
-2017–2021 [@storrsplan]. This study follows **1,808 road crashes**
-across Mansfield in 2021–2025, from town-wide clusters to the roads
-on this drive [@ctcdr; @crashlayer].
+I am interested in how data can inform everyday decisions.
+
+Learning that a UConn student lost their life in a crash near campus,
+and encountering traffic incidents near a regional campus, led me
+to ask which roads around Storrs deserve a closer look.
+
+## Why revisit the Storrs crash map? {#what-can-crash-records-tell-a-driver}
+
+**Existing study:** The *UConn Storrs Active Transportation Plan*
+mapped crashes near campus from 2017 to 2021 [@storrsplan].
+
+**Research gap:** The campus map ends in 2021. Where did crashes cluster near UConn Storrs in **2021–2025**, and which areas showed up repeatedly?
+
+## Data sources and coverage
+
+**Crash records, 2021–2025.** Connecticut crash data provide location,
+time, severity and reported weather. The Mansfield road analysis uses
+**1,808 crashes**. Parking lot records support a separate review [@crashlayer].
+
+**Traffic records, 2021–2024.** CTDOT reports average daily traffic by road section. The CTI State Segments layer gives each section’s start and end mileposts, length and yearly traffic estimates [@cti2026].
+
+**Other sources.** Basketball schedules [@games] and road maps [@osm2026].
 
 ## Where did road crashes cluster around Storrs?
 
 <iframe title="Road crash density around UConn Storrs, 2021–2025"
-data-external="1" data-src="atlas/heat.html" width="100%" height="430"
+data-external="1" data-src="atlas/heat.html" width="100%" height="380"
 style="border:0"></iframe>
 
-Brighter areas mark clusters among **1,808 road crashes** in Mansfield.
-Testing each scale on one year at a time, using the other four to
-build the map, favoured **109.9 m**.
+Brighter areas show where road crashes clustered in Mansfield, 2021–2025. These clusters guide closer review [@fhwa].
 
-## Where did crashes cluster in 2021–2023?
+## Crash concentrations persisted across years {#where-did-crashes-cluster-in-20212023}
+
+<div style="display:flex;justify-content:space-evenly;align-items:center;gap:2%">
+<div style="width:47%;text-align:center"><img src="figures/recurring-areas.png" style="height:440px;max-width:100%;object-fit:contain;margin:0" alt="Eleven 500 m squares selected by 2021–2023 road crash counts."></div>
+<div style="width:47%;text-align:center"><img src="figures/annual-area-counts.png" style="height:440px;max-width:100%;object-fit:contain;margin:0" alt="Annual counts for the same squares. The dashed line separates 2021–2023 from 2024–2025."></div>
+</div>
+
+**9 of 11** areas selected in 2021–2023 ranked near the top again in 2024–2025. These 11 areas accounted for **35% of all road crashes in Mansfield in 2024–2025**.
+
+## Where did fatal crashes occur? {#which-places-did-the-shortlist-miss}
 
 :::: {.columns}
-::: {.column width="52%"}
-![](figures/recurring-areas.png){height=430
-fig-alt="Mansfield early-period areas A to K, with Gampel marked."}
+::: {.column width="49%"}
+![](figures/fatal-locations.svg){height=510
+fig-alt="Eight fatal crashes in Mansfield, 2021–2025. Seven circles mark road crashes. A square marks the Big Y parking lot access road at site 3."}
 :::
-::: {.column width="48%"}
-The map ranks **500 m squares** by the number of road crashes
-in **2021–2023**. A tie for tenth place put **11 areas** on the map.
+::: {.column style="width:51%;padding-top:110px;"}
+Mansfield recorded **8 fatal crashes** in 2021–2025.
 
-The star marks Gampel Pavilion. Each letter identifies an area
-to follow in the next two years. [@fhwa]
+The circles mark **7 road crashes**. Square 3 marks the crash on the parking lot access road at Big Y.
+
 :::
 ::::
 
-## Nine areas ranked near the top again {#annual-area-counts}
+## How many miles did drivers travel?
 
-:::: {.columns}
-::: {.column width="46%"}
-![](figures/annual-area-counts.png){height=480
-fig-alt="Annual road crash counts for areas A to K, from 2021 to 2025."}
+Mileposts measure miles north along CT 195 from [Main Street in Windham](https://portal.ct.gov/dot/-/media/dot/policy/hwylog/highwaylog_final.pdf#page=287).
+
+**Near Middle Turnpike, 2023** [@cti2026]
+
+| Start and end mileposts | Section length | Average daily traffic |
+|:---|---:|---:|
+| 8.61 to 9.34 | 0.73 miles | 12,600 vehicles |
+
+**Yearly vehicle-miles** = vehicles per day × days × section length in miles
+
+12,600 × 365 × 0.73 = **3,357,270 vehicle-miles**
+
+**2 crashes** matched this section in 2023. From 2021 to 2024, it had **18 matched crashes**, the most on CT 195 in Mansfield [@crashlayer].
+
+## Which section had the highest crash rate? {#accounting-for-traffic-changes-the-ranking}
+
+**Crash rate** = matched crashes ÷ total vehicle-miles × 1,000,000
+
+::: {style="text-align:center;"}
+![](figures/section-rates.png){width=94% fig-alt="Near Middle Turnpike, 18 crashes and 1.78 per million vehicle-miles. Near Bolton, 5 and 12.33."}
 :::
-::: {.column width="54%"}
-Each row follows the same area for five years. The dashed line
-separates the selection years from the two later years.
 
-**9 of the 11** returned to the top group in 2024–2025.
-Together, the original 11 accounted for **35% of later road crashes**
-(273 of 785). Shifting the grid gave **8–10** repeat areas.
+The section near **Bolton Road** had the highest crash rate among 118 CT 195 sections in 2021–2024. It was only **0.03 miles** long.
+
+## When did Mansfield record the most crashes?
+
+::: {style="text-align:center;"}
+![](figures/time-patterns-wide.png){width=84% fig-alt="October, Friday and the 5 p.m. hour led their separate comparisons. Most road crashes occurred in daylight."}
+:::
+
+The peaks were **October** (228), **Friday** (324) and **5–5:59 p.m.** (159). **Daylight** accounted for 1,186 of 1,808 road crashes (66%).
+
+## How did crash reports differ by weather?
+
+| Reported weather | Road crashes |
+|:---|---:|
+| Clear | 1,469 |
+| Rain | 183 |
+| Snow | 67 |
+
+Drivers may travel fewer miles in snow. That could explain the lower crash count, even if each mile is riskier.
+
+## After a home game, did crashes increase?
+
+<table style="width:96%;table-layout:fixed">
+<colgroup><col style="width:30%"><col style="width:29%"><col style="width:41%"></colgroup>
+<thead><tr><th>Home games<br>2021–2025</th><th style="text-align:center">During game<br>windows</th><th style="text-align:center">During comparison<br>windows</th></tr></thead>
+<tbody>
+<tr><td>33 in Storrs</td><td style="text-align:center">17</td><td style="text-align:center">13</td></tr>
+<tr><td>32 in Hartford</td><td style="text-align:center">20</td><td style="text-align:center">13</td></tr>
+</tbody></table>
+
+Crash counts already vary by weekday and hour. Each game window (two hours before tipoff through four hours after) was therefore paired with the **same weekday and time** in a nearby week [@games].
+
+Both sets of game windows had more crashes than their comparisons, including nights when the team played in Hartford.
+
+## What changes at another campus?
+
+The workflow repeats the same steps at each campus: define the area,
+classify crashes, compare years, then match records to roads.
+
+:::: {.columns .v-center}
+::: {.column width="59%"}
+![](figures/regional-matches.png){width=100% style="transform:translateY(35px);"
+fig-alt="Interstate shares for Hartford, Waterbury and Stamford."}
+:::
+::: {.column width="41%"}
+**Avery Point** had 19 road and 17 parking lot crashes within 1 km.
+The sample is small and includes nearby properties.
+
+**Check each campus locally:** choose a useful boundary and review
+which roads the crashes belong to.
 :::
 ::::
 
-## Which crashes belong to this road? {#from-a-map-square-to-a-named-road-section}
+## Limitations
 
-![](figures/willowbrook-section.png){height=432
-fig-alt="Parking lot crashes west of CT 195 and eight matched road crashes."}
+- **Traffic exposure varies.** Hourly traffic and pedestrian volumes
+  are missing from these comparisons. Weather and game counts alone
+  cannot establish risk per trip or a causal effect.
+- **Location and sample size matter.** Coordinate uncertainty affects
+  road matching. Small crash counts and short sections make rankings
+  sensitive to the years and boundaries chosen.
+- **Coverage is selective.** Records depend on reporting. CT 195 rates
+  cover selected sections, while a campus radius can include nearby
+  highways. Prospective prediction and safety benefits remain untested.
 
-The orange triangles include crashes in the Manchester Hall parking
-lot. Only the eight crashes matched to the teal section enter its
-five-year count [@cti2026].
+## Further research
 
-## Which section leads per mile driven? {#accounting-for-traffic-changes-the-ranking}
-
-**68 CT 195 sections, 2021–2024.** Conantville led on crash count.
-Bolton led on rate. Its short length (0.03 miles) makes that
-rate sensitive to a single crash.
-
-![](figures/count-and-exposure.png){width=80%
-fig-alt="Conantville leads on count. Bolton leads on rate."}
-
-**One vehicle-mile** is one vehicle travelling one mile.
-The **crash rate** counts matched crashes per million miles driven
-by all vehicles on that section.
-
+- **Estimate exposure by hour.** Pair weather observations with traffic
+  counts at matching locations and times to compare crashes per mile.
+- **Strengthen the game comparison.** Add seasons and attendance data,
+  account for weather, and test different windows around games.
+- **Test transfer across campuses.** Compare campus boundaries with
+  actual access routes, check local road matches, and test whether
+  flagged locations recur in new years.
 
 ## Live demo: from South Parking Garage to Big Y {#classroom-trip}
 
-[Open the route website](atlas/index.html#classroom-trip){target="_blank"}
+[Explore the route](atlas/index.html#classroom-trip){target="_blank"}
 · Road network [@osm2026]
 
 <iframe title="Interactive route from South Parking Garage to Big Y"
-data-external="1" data-src="atlas/index.html#classroom-trip" width="100%"
+data-external="1" data-src="atlas/index.html?slide=1#classroom-trip" width="100%"
 height="465"
 style="border:0"></iframe>
 
@@ -106,5 +187,5 @@ style="border:0"></iframe>
 ::: {#refs}
 :::
 
-Codex assisted with coding and drafting. Crash counts were checked
-against the source records.
+Codex helped build the route website, guided the data visualizations,
+and helped find relevant research and data sources.

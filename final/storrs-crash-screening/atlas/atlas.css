@@ -35,3 +35,47 @@ select:hover,input:hover {border-color:#94aaa3}
 #cards details > summary {padding:8px 0;color:#cadbd5;font-weight:600;font-size:14px}
 .card button:hover {text-decoration:underline;text-underline-offset:3px}
 .rate-key {border-bottom:1px solid #293d40}
+.slide-demo body{height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.slide-demo header,.slide-demo footer{width:100%;padding:4px 16px}
+.slide-demo main{width:100%;min-height:0;grid-template-columns:23% 1fr;gap:16px;padding:8px 16px}
+.slide-demo aside,.slide-demo .brief{overflow:auto;min-height:0}
+.slide-demo h1{font-size:25px;margin:0}.slide-demo h1 br{display:none}
+.slide-demo .intro,.slide-demo label,.slide-demo #status{margin:4px 0;font-size:11px}
+.slide-demo select,.slide-demo input,.slide-demo .go{min-height:28px;font-size:12px;padding:4px 8px;margin:2px 0}
+.slide-demo main>section{min-height:0;display:grid;grid-template: minmax(0,1fr) auto / 60% 1fr;gap:8px}
+.slide-demo .mapbox{grid-area:1/1;margin:0}
+.slide-demo #map{height:100%;min-height:0}
+.slide-demo .rate-key{grid-area:2/1;margin:0}
+.slide-demo .brief{grid-area:1/2/3/3;padding:0}
+.slide-demo h2{font-size:20px}.slide-demo .card p{font-size:12px}
+.slide-demo footer details[open]{max-height:100px;overflow:auto}
+.slide-demo main{margin:0 auto;height:100%;grid-template-rows:minmax(0,1fr)}
+.slide-demo main>section{height:100%;overflow:hidden}
+.slide-demo h1 em{margin-left:.15em}
+.time-lens{position:relative;width:204px;max-width:56%;margin-left:auto;z-index:1100;font:600 13px/1.35 system-ui;color:#cfe1d9}
+.time-lens summary{--dial:#95e9db;width:100%;height:70px;display:flex;justify-content:space-between;align-items:center;gap:11px;padding:7px 12px;border:1px solid #476562;border-radius:12px;background:linear-gradient(115deg,#21393a,#112225);color:#f0f8f4;list-style:none}
+.time-lens summary::-webkit-details-marker{display:none}
+.time-lens summary:focus-visible{outline:2px solid var(--dial);outline-offset:3px}
+.time-lens summary{--dial:#b5f3bc;--tile:#214837;background:linear-gradient(115deg,#24583e,#153928);border-color:#639676}
+.time-lens summary.peak-hour{--dial:#ffe0ac;--tile:#773c1d;background:linear-gradient(115deg,#a74e19,#703413);border-color:#ffad66}
+.clock-readout{display:grid;gap:1px}.clock-readout small{margin:0;font:600 10px/1.2 system-ui;letter-spacing:.035em;color:var(--dial)}
+.clock-readout time{font:600 clamp(16px,2vw,23px)/1.1 ui-monospace,Consolas,monospace;white-space:nowrap;color:#fff}
+.clock-chevron{color:var(--dial)}.time-lens[open] .clock-chevron{transform:rotate(180deg)}
+@media(max-width:540px){header{gap:6px}header>strong{font-size:11px}.time-lens{width:150px}.time-lens summary{height:58px;gap:5px;padding:5px 8px}.clock-chevron{display:none}}
+.clock-readout time{display:flex;align-items:center;gap:2px}
+.flip-unit{position:relative;display:inline-block;text-align:center;line-height:1.25em;width:1.5em;border-radius:3px;background:linear-gradient(to bottom,var(--tile) 49%,#111c19 50%,var(--tile) 54%);perspective:110px}
+.flip-unit.turning::before,.flip-unit.turning::after{position:absolute;left:0;right:0;height:.625em;overflow:hidden;background:var(--tile);backface-visibility:hidden}
+.flip-unit.turning::before{content:attr(data-previous);top:0;line-height:1.25em;border-radius:3px 3px 0 0;transform-origin:bottom;animation:clock-fold .18s ease-in both}
+.flip-unit.turning::after{content:attr(data-current);bottom:0;line-height:0;border-radius:0 0 3px 3px;transform-origin:top;animation:clock-unfold .2s .18s ease-out both}
+@keyframes clock-fold{to{transform:rotateX(-90deg);filter:brightness(.65)}}
+@keyframes clock-unfold{from{transform:rotateX(90deg);filter:brightness(.7)}to{transform:rotateX(0)}}
+#clock-period{font:600 .52em system-ui;align-self:end;margin:0 0 .25em .2em}
+@media(prefers-reduced-motion:reduce){.flip-unit.turning::before,.flip-unit.turning::after{display:none}}
+.time-panel{position:absolute;right:0;top:calc(100% + 5px);width:min(345px,88vw);background:#152a2d;color:#eff5f0;padding:15px;border:1px solid #58716b;border-radius:10px;box-shadow:0 8px 28px #0006}
+header .time-panel strong{font-size:14px;letter-spacing:normal}
+.time-panel p{font-weight:400;margin:9px 0}
+.time-panel button{color:#d3f6b1;background:#20383b;border:1px solid #6e8a77;border-radius:6px;padding:6px 10px}
+#hour-chart{display:block;width:100%;height:auto;margin-top:12px}
+.time-panel input[type=range]{min-height:24px;padding:0;accent-color:#ffbb78}
+.time-panel label{margin:8px 0 2px}
+.time-panel{max-height:75vh;overflow:auto}

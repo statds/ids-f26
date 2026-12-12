@@ -1,0 +1,14 @@
+.traffic-open,.traffic-panel button{border:1px solid #4f7479;background:#102327;color:#bdeefa;font-size:13px;font-weight:650;border-radius:8px;padding:8px 12px}
+.traffic-open{position:absolute;right:10px;top:10px;z-index:500;box-shadow:0 2px 8px #0005}
+.traffic-panel{width:min(760px,96vw);max-height:95dvh;background:#0e1e22;color:#eefbf6;border:1px solid #37565c;border-radius:16px;padding:16px}
+.traffic-panel::backdrop{background:#030c10ce}
+.traffic-head,.traffic-controls,.traffic-stats,.traffic-step{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.traffic-panel select{margin:0;min-width:0;min-height:37px}
+.traffic-head{font-size:19px;margin-bottom:10px}
+.traffic-panel button{font-size:18px;padding:4px 12px}
+.traffic-panel button:disabled{opacity:.35}
+.traffic-controls select+select{width:103px}
+#traffic-map{height:clamp(185px,49dvh,530px);background:#142c32;margin:10px 0;border-radius:9px}
+.traffic-stats{flex-wrap:wrap;color:#c3dadf;font-size:14px;margin-bottom:10px}
+.traffic-stats b{font-size:20px;color:#beff86}
+.traffic-panel p,.traffic-panel a{font-size:13px;margin:10px 0 0}
