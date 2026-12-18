@@ -39,7 +39,8 @@ plt.rcParams.update({
     "axes.labelcolor": INK,
 })
 
-# One row per NYPD illegal-parking request, Sept 6-12, 2026, already joined to ZIP-area (ZCTA) census context in the course data folder.
+# One row per NYPD illegal-parking request (Sept 6-12, 2026), joined to ZIP-area
+# (ZCTA) census context in the course data folder.
 requests = pd.read_parquet("../../data/parking_requests_with_zcta.parquet")
 requests = requests.dropna(subset=["zcta"])
 detail = requests["problem_detail"]
@@ -107,7 +108,11 @@ GROUPS = [("Other areas", GRAY, ~profile["borough"].isin(
 ```{python}
 #| fig-width: 9
 #| fig-height: 3.15
-#| fig-alt: "Bar chart of the share of illegal-parking requests that are blocked hydrants and posted sign violations in each borough. Manhattan has the fewest hydrant requests, 17 percent, and the most sign violations, 33 percent; Queens has 32 percent hydrant and 21 percent sign violations."
+#| fig-alt: >-
+#|   Bar chart of the share of illegal-parking requests that are blocked
+#|   hydrants and posted sign violations in each borough. Manhattan has the
+#|   fewest hydrant requests, 17 percent, and the most sign violations, 33
+#|   percent; Queens has 32 percent hydrant and 21 percent sign violations.
 boro = (requests.groupby("borough")[["hydrant", "sign"]].mean() * 100)
 boro = boro.loc[["MANHATTAN", "BRONX", "BROOKLYN", "QUEENS",
                  "STATEN ISLAND"]]
@@ -165,7 +170,8 @@ len(profile), int(profile["n"].sum())
 The course's illegal-parking extract from the 311 service requests is joined
 to ZIP-area census data [@yan2026ch5; @yan2026zcta]. Each original row is one
 request. After grouping, each row is one ZIP area. A share based on very few
-requests is noisy, so I keep areas with at least 30 requests and 5,000 residents.
+requests is noisy, so I keep areas with at least 30 requests and 5,000
+residents.
 That leaves 132 areas covering 12,281 of the 13,040 requests, about 94 percent.
 Staten Island keeps only 4 areas, so it says little here. PCA sees only these
 311 columns. The census columns (car ownership, density, income) are held back
@@ -177,7 +183,10 @@ and used later to interpret the result.
 ```{python}
 #| fig-width: 9
 #| fig-height: 4.7
-#| fig-alt: "Heatmap of correlations among the eight ZIP-area measures. Blocked-hydrant share correlates 0.51 with the overnight share and 0.50 with hours to close, and minus 0.50 with the sign-violation share."
+#| fig-alt: >-
+#|   Heatmap of correlations among the eight ZIP-area measures. Blocked-hydrant
+#|   share correlates 0.51 with the overnight share and 0.50 with hours to
+#|   close, and minus 0.50 with the sign-violation share.
 corr = profile[FEATURES].corr().to_numpy()
 fig, ax = plt.subplots()
 im = ax.imshow(corr, cmap="RdBu", vmin=-1, vmax=1)
@@ -212,7 +221,10 @@ compress. Blue is positive, red is negative.
 ```{python}
 #| fig-width: 6.6
 #| fig-height: 4.0
-#| fig-alt: "Scatter of 150 simulated points stretched along a diagonal. Two arrows from the center show the first principal component along the long direction and the second at right angles, much shorter."
+#| fig-alt: >-
+#|   Scatter of 150 simulated points stretched along a diagonal. Two arrows
+#|   from the center show the first principal component along the long
+#|   direction and the second at right angles, much shorter.
 rng = np.random.default_rng(2026)
 toy = rng.multivariate_normal([0, 0], [[3.0, 2.0], [2.0, 2.0]], size=150)
 tp = PCA().fit(toy)
@@ -257,12 +269,15 @@ in eight dimensions.
 
 Share of variance kept by component $j$: $\lambda_j / \sum_r \lambda_r$.
 
-Full derivation: *ids-book*, Chapter 12, "Principal Component Analysis".
+Pearson introduced this approach to describe lines and planes of closest fit
+[@pearson1901lines]. A full derivation appears in *ids-book*, Chapter 12,
+"Principal Component Analysis" [@yan2026ch12].
 
 ::: notes
 Scale, calculate covariance, find eigenvectors, and project. Loadings define
 each new axis. Scores give each ZIP area coordinates on those axes. The columns
-combine rates, shares, and hours, so standardization puts them on a common scale.
+combine rates, shares, and hours, so standardization puts them on a common
+scale.
 :::
 
 ## PCA in Python
@@ -282,6 +297,9 @@ pca.explained_variance_ratio_.round(3)
 - `components_`: the loadings, one row per component.
 - `transform`: the scores, one row per ZIP area.
 
+Scikit-learn provides the `PCA` and `StandardScaler` implementations used here
+[@pedregosa2011scikit].
+
 ::: notes
 The first component holds 32 percent of the variance, the second 20 percent,
 then 14 and 12 percent. Eight columns give eight components. Component signs
@@ -293,7 +311,10 @@ are arbitrary: a direction and its negative are the same axis.
 ```{python}
 #| fig-width: 9
 #| fig-height: 4.2
-#| fig-alt: "Left: bars of variance explained by each of eight components, starting at 32, 20, 14 and 13 percent. Right: cumulative variance reaching 52 percent at two components, 66 percent at three, and 93 percent at six."
+#| fig-alt: >-
+#|   Left: bars of variance explained by each of eight components, starting
+#|   at 32, 20, 14 and 13 percent. Right: cumulative variance reaching 52
+#|   percent at two components, 66 percent at three, and 93 percent at six.
 cum = np.cumsum(evr)
 fig, axes = plt.subplots(1, 2)
 axes[0].bar(range(1, 9), evr * 100, color=BLUE, width=0.6)
@@ -331,7 +352,11 @@ compared with an average eigenvalue of 1 across eight standardized columns.
 ```{python}
 #| fig-width: 9
 #| fig-height: 4.0
-#| fig-alt: "Horizontal bar chart of PC1 loadings. Positive: blocked hydrant 0.49, overnight 0.49, hours to close 0.44, commercial overnight 0.32. Negative: sign violation minus 0.42, double-parked minus 0.21. Near zero: sidewalk or crosswalk and requests per 1,000."
+#| fig-alt: >-
+#|   Horizontal bar chart of PC1 loadings. Positive: blocked hydrant 0.49,
+#|   overnight 0.49, hours to close 0.44, commercial overnight 0.32.
+#|   Negative: sign violation minus 0.42, double-parked minus 0.21. Near zero:
+#|   sidewalk or crosswalk and requests per 1,000.
 load = P.components_[0]
 order = np.argsort(load)
 fig, ax = plt.subplots()
@@ -365,7 +390,11 @@ against double-parking.
 ```{python}
 #| fig-width: 9.5
 #| fig-height: 4.8
-#| fig-alt: "Scatter of 132 ZIP areas on PC1 and PC2. Manhattan areas in blue sit mostly at low PC1, Queens areas in orange mostly at high PC1, other areas in gray in between. Areas 10012 in Manhattan and 11421 in Queens are labeled at the two ends."
+#| fig-alt: >-
+#|   Scatter of 132 ZIP areas on PC1 and PC2. Manhattan areas in blue sit
+#|   mostly at low PC1, Queens areas in orange mostly at high PC1, other
+#|   areas in gray in between. Areas 10012 in Manhattan and 11421 in Queens
+#|   are labeled at the two ends.
 fig, ax = plt.subplots()
 for label, color, mask in GROUPS:
     m = mask.to_numpy()
@@ -398,7 +427,11 @@ spread across the middle.
 ```{python}
 #| fig-width: 9
 #| fig-height: 4.5
-#| fig-alt: "Scatter of PC1 score against the share of households with a vehicle for 132 ZIP areas. The points rise from lower left to upper right with correlation 0.54; Manhattan areas cluster at low vehicle share and low PC1."
+#| fig-alt: >-
+#|   Scatter of PC1 score against the share of households with a vehicle for
+#|   132 ZIP areas. The points rise from lower left to upper right with
+#|   correlation 0.54; Manhattan areas cluster at low vehicle share and low
+#|   PC1.
 fig, ax = plt.subplots()
 for label, color, mask in GROUPS:
     m = mask.to_numpy()
@@ -582,15 +615,6 @@ int(k), pipe.transform(test).shape
 :::
 
 ## References and further reading {.smaller}
-
-- PCA methods: [@pearson1901lines]. Introductions: [@starmer2017pcamain;
-  @starmer2018pcastep; @visuallyexplained2021pca; @bento2020pca].
-Textbooks: [@vanderplas2016python; @hastie2009elements].
-- Data: NYPD illegal-parking requests [@nycopendatand311], joined to
-  course ZIP-area context [@yan2026zcta]. Data quality: [@tussey2025principles].
-- Go deeper in *ids-book* Chapter 12 [@yan2026ch12]: digit images, noise
-  filtering, t-SNE.
-- All figures are generated by the code in this deck.
 
 ::: {#refs style="font-size: 0.55em; line-height: 1.25;"}
 :::
