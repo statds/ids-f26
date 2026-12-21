@@ -38,10 +38,14 @@ These instructor-created examples demonstrate the expected project narrative.
 
 ## Accepted Presentations
 
-No final-project presentations have been accepted yet.
-
-Add entries in this form:
-
-| Project | Presenter(s) | Presentation |
+| Project | Presenter | Presentation |
 |:--|:--|:--|
-| Project title | Name(s) | [View the slides](../final/project-name/) |
+| Which roads deserve a closer look around UConn Storrs? | Leo Wang | [Slides][s] |
+
+[s]: ../final/storrs-crash-screening/
+
+Leo Wang compares recurring crash locations in Mansfield with crashes per
+mile driven on CT 195. [Before You Drive][drive] lets readers explore
+the sections along a trip and check how traffic affects the comparison.
+
+[drive]: https://user94764.github.io/before-you-drive/
