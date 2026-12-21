@@ -9,32 +9,26 @@ chapter closes with false discovery rate control for multiple testing.
 
 ## Perfect Separation in Logistic Regression
 
-**Topic presentation:**
-[Perfect Separation in Logistic Regression](../topic/morissette-separation/) by
-Carter Morissette
+[Presentation](../topic/morissette-separation/) by **Carter Morissette**.
 
-This presentation simulates a pass/fail example where one cutoff splits the
+Simulates a pass/fail example where one cutoff splits the
 outcomes perfectly, so logistic regression has no finite best slope. It shows
 the warning signs, then compares a ridge penalty and merged categories as fixes
 and previews Firth's method.
 
 ## Naive Bayes
 
-**Topic presentation:** [Naive Bayes](../topic/nick-tria-naive-bayes/) by
-Nicholas Tria
+[Presentation](../topic/nick-tria-naive-bayes/) by **Nicholas Tria**.
 
-The Naive Bayes presentation introduces the classifier, which uses Bayes'
-Theorem as the basis for probabilistic classification. It demonstrates
-Gaussian and Multinomial Naive Bayes using examples, interprets results, and
-explains limitations and takeaways.
+Shows how Bayes' theorem can be used for probabilistic classification. It
+demonstrates Gaussian and Multinomial Naive Bayes using examples, interprets
+results, and explains limitations and takeaways.
 
 ## Support Vector Machines
 
-**Topic presentation:**
-[Support Vector Machines](../topic/horan-elizabeth-svm/index.qmd) by Elizabeth
-Horan
+[Presentation](../topic/horan-elizabeth-svm/index.qmd) by **Elizabeth Horan**.
 
-This presentation introduces classification using maximum-margin boundaries
+Introduces classification using maximum-margin boundaries
 and kernel methods. It contrasts hard and soft margins, then uses simulated
 data shaped like two interleaving moons to show how kernels can produce
 curved decision boundaries. A separate example uses cross-validation to tune
@@ -42,38 +36,34 @@ the model before measuring accuracy on held-out data.
 
 ## Decision Trees
 
-**Topic presentation:** [Decision Trees](../topic/decision-trees/) by Mahiba
-Mansur
+[Presentation](../topic/decision-trees/) by **Mahiba Mansur**.
 
-The decision-tree presentation fits a small classifier using request fields
+Fits a small classifier using request fields
 available at creation, compares it with a majority baseline, and explains why
 accuracy alone can hide missed Illegal Parking requests.
 
 ## Random Forest
 
-**Topic presentation:** [Random Forest](../topic/sadie-bucco-random-forest/) by
-Sadie Bucco
+[Presentation](../topic/sadie-bucco-random-forest/) by **Sadie Bucco**.
 
-The random forest presentation explains how bootstrapping and feature
+Explains how bootstrapping and feature
 subsampling improve on single decision trees. It walks through a classification
 example in Python using NYC 311 Service Request data, covers evaluation metrics
 and grid-search tuning, and closes with the method's limitations.
 
 ## Gradient Boosting
 
-**Topic presentation:** [Gradient Boosting](../topic/kiani-gradient-boosting/)
-by Ismail Kiani
+[Presentation](../topic/kiani-gradient-boosting/) by **Ismail Kiani**.
 
-This presentation explains how decision trees sequentially correct prediction
+Explains how decision trees sequentially correct prediction
 errors. It demonstrates the method using data from 442 diabetes patients and
 shows how one boosting iteration reduces training mean squared error by 20.88%.
 
 ## Principal Component Analysis (PCA)
 
-**Topic presentation:** [Principal Component Analysis (PCA)](../topic/chok-pca/)
-by Isaac Chok
+[Presentation](../topic/chok-pca/) by **Isaac Chok**.
 
-The PCA presentation summarizes eight overlapping measures of NYC
+Summarizes eight overlapping measures of NYC
 illegal-parking requests for 132 ZIP areas. It standardizes the columns, reads
 the scree plot and loadings, and shows that the first component tracks household
 car ownership, a census variable held out of the fit. It ends with the cost of
@@ -81,31 +71,26 @@ skipping standardization and other common mistakes.
 
 ## Multidimensional Scaling
 
-**Topic presentation:** [Multidimensional Scaling](../topic/hartman-mds/) by
-Mikaela Hartman
+[Presentation](../topic/hartman-mds/) by **Mikaela Hartman**.
 
-This presentation introduces multidimensional scaling, a tool for modeling
-high-dimensional pairwise data in a low-dimensional space. It includes one
-low-dimensional and one high-dimensional example of metric multidimensional
-scaling and discusses limitations of the method.
+Shows how pairwise distances can be represented in a lower-dimensional space.
+It includes one low-dimensional and one high-dimensional example of metric
+multidimensional scaling and discusses limitations of the method.
 
 ## K-Means Clustering
 
-**Topic presentation:** [K-Means Clustering](../topic/fontana-k-means) by Adam
-Fontana
+[Presentation](../topic/fontana-k-means) by **Adam Fontana**.
 
-This presentation introduces K-means clustering by grouping simulated points
-with scikit-learn. It shows how the algorithm alternates between assigning
-points to their nearest cluster center and recomputing the centers. The
-presentation uses the elbow method to examine how the within-cluster sum of
-squares changes as the number of clusters increases.
+Groups simulated points with scikit-learn. It shows how the algorithm
+alternates between assigning points to their nearest cluster center and
+recomputing the centers. The presentation uses the elbow method to examine how
+the within-cluster sum of squares changes as the number of clusters increases.
 
 ## FDR Control
 
-**Topic presentation:** [FDR Control](../topic/ruveyda-fdrc/) by Ruveyda Maras
+[Presentation](../topic/ruveyda-fdrc/) by **Ruveyda Maras**.
 
-This presentation introduces the Benjamini-Hochberg procedure for controlling
-the false discovery rate when testing many hypotheses. It shows how to apply
-the procedure to ordered p-values by hand and in Python. Repeated simulations
-compare independent and correlated tests and illustrate how dependence can
-affect the results.
+Introduces the Benjamini-Hochberg procedure for testing many hypotheses. It
+shows how to apply the procedure to ordered p-values by hand and in Python.
+Repeated simulations compare independent and correlated tests and illustrate
+how dependence can affect the results.

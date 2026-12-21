@@ -15,20 +15,17 @@ projects.
 
 ## Presentation Skills for Data Science
 
-**Presentation-skills example:**
-[Presentation skills for data science](../topic/presentation-skills/)
+[Example presentation](../topic/presentation-skills/).
 
-This example focuses on clear stories, readable slides, effective delivery,
+Covers clear stories, readable slides, effective delivery,
 and claims that are proportionate to the evidence.
 
 ## Creating Presentations with Quarto
 
-**Example presentation:**
-[Creating presentations with Quarto](../topic/example-quarto-presentations/)
+[Example presentation](../topic/example-quarto-presentations/).
 
-This example introduces RevealJS presentations in Quarto, including slide
-structure, executable Python code, figures, and a pre-submission rendering
-check.
+Shows how to structure a RevealJS deck, include executable Python code and
+figures, and check the rendered slides before submission.
 
 ## Example Presentations
 

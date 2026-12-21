@@ -6,37 +6,33 @@ graphics with Plotnine and mapping spatial data.
 
 ## Data Manipulation with Pandas
 
-**Topic presentation:**
-[Data Manipulation with Pandas](../topic/ong-pandas/) by Enrico Ong
+[Presentation](../topic/ong-pandas/) by **Enrico Ong**.
 
-This presentation uses FiveThirtyEight's college majors data to show four
+Uses FiveThirtyEight's college majors data to show four
 pandas verbs: select, filter, create, and group. It ends by checking how many
 rows each summary used and what the result does not show.
 
 ## Reading a Plot
 
-**Topic example:** [Reading a plot](../topic/plot/)
+[Example presentation](../topic/plot/).
 
-This example demonstrates a focused explanation, a reproducible figure, and
+Demonstrates a focused explanation, a reproducible figure, and
 careful interpretation of association and causation.
 
 ## Grammar of Graphics with Plotnine
 
-**Topic presentation:**
-[Grammar of Graphics with Plotnine](../topic/erik-ggplot-presentation/) by Erik
-Chervonny
+[Presentation](../topic/erik-ggplot-presentation/) by **Erik Chervonny**.
 
-This presentation uses illegal parking requests data that was extracted from
+Uses illegal parking requests data that was extracted from
 311 service requests from NYC open source public data. It shows how to use
 functions from the plotnine package library to build modular plots and explains
 its advantages over traditional methods.
 
 ## Visualizing Spatial Data
 
-**Topic presentation:**
-[Visualizing Spatial Data](../topic/visualizing-spatial-data/)
+[Presentation](../topic/visualizing-spatial-data/) by **Katerina Anikeev**.
 
-This presentation uses Python and GeoPandas to map population density across
+Uses Python and GeoPandas to map population density across
 Connecticut's eight counties. It demonstrates how geographic boundary data and
 population statistics can be combined to create a choropleth map and
 communicate spatial variation.

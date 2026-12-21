@@ -7,28 +7,25 @@ with web scraping, where the example extracts data from pages.
 
 ## Working with an API
 
-**Topic example:** [Working with an API](../topic/api/)
+[Example presentation](../topic/api/).
 
-This example shows how to separate a documented data request from the analysis
+Shows how to separate a documented data request from the analysis
 and how to avoid exposing credentials or depending unnecessarily on a live
 service.
 
 ## Accessing US Census Data
 
-**Topic presentation:**
-[Accessing US Census Data](../topic/amanda-noe-census-data/) by Amanda Noe
+[Presentation](../topic/amanda-noe-census-data/) by **Amanda Noe**.
 
-This presentation introduces Census data sources and demonstrates using the
+Introduces Census data sources and demonstrates using the
 Census API in Python, loading an API key from a local `.env` file, and
 converting returned data into pandas data frames for plots and maps.
 
 ## Web Scraping with Python
 
-**Topic presentation:**
-[Web Scraping with Python](../topic/distefano-web-scraping/)
-by Cristian Distefano
+[Presentation](../topic/distefano-web-scraping/) by **Cristian Distefano**.
 
-This presentation demonstrates how to collect information from webpages using
+Demonstrates how to collect information from webpages using
 Python's requests and BeautifulSoup packages. It shows how to extract and clean
 book data, organize the results in a pandas DataFrame, and visualize the
 collected prices. It also discusses limitations and responsible web scraping.
