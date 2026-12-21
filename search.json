@@ -144,7 +144,7 @@
     "href": "chapters/data-acquisition.html",
     "title": "2  Data Acquisition and Engineering",
     "section": "",
-    "text": "2.1 Working with an API\nThis chapter introduces two ways to collect data from the web. It starts with a general example of working with an application programming interface (API), then applies that workflow to U.S. Census data. The chapter closes with web scraping, where the example extracts data from pages.\nTopic example: Working with an API\nThis example shows how to separate a documented data request from the analysis and how to avoid exposing credentials or depending unnecessarily on a live service.",
+    "text": "2.1 Working with an API\nThis chapter introduces two ways to collect data from the web. It starts with a general example of working with an application programming interface (API), then applies that workflow to U.S. Census data. The chapter closes with web scraping, where the example extracts data from pages.\nExample presentation.\nShows how to separate a documented data request from the analysis and how to avoid exposing credentials or depending unnecessarily on a live service.",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Data Acquisition and Engineering</span>"
     ]
@@ -154,7 +154,7 @@
     "href": "chapters/data-acquisition.html#accessing-us-census-data",
     "title": "2  Data Acquisition and Engineering",
     "section": "2.2 Accessing US Census Data",
-    "text": "2.2 Accessing US Census Data\nTopic presentation: Accessing US Census Data by Amanda Noe\nThis presentation introduces Census data sources and demonstrates using the Census API in Python, loading an API key from a local .env file, and converting returned data into pandas data frames for plots and maps.",
+    "text": "2.2 Accessing US Census Data\nPresentation by Amanda Noe.\nIntroduces Census data sources and demonstrates using the Census API in Python, loading an API key from a local .env file, and converting returned data into pandas data frames for plots and maps.",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Data Acquisition and Engineering</span>"
     ]
@@ -164,7 +164,7 @@
     "href": "chapters/data-acquisition.html#web-scraping-with-python",
     "title": "2  Data Acquisition and Engineering",
     "section": "2.3 Web Scraping with Python",
-    "text": "2.3 Web Scraping with Python\nTopic presentation: Web Scraping with Python by Cristian Distefano\nThis presentation demonstrates how to collect information from webpages using Python’s requests and BeautifulSoup packages. It shows how to extract and clean book data, organize the results in a pandas DataFrame, and visualize the collected prices. It also discusses limitations and responsible web scraping.",
+    "text": "2.3 Web Scraping with Python\nPresentation by Cristian Distefano.\nDemonstrates how to collect information from webpages using Python’s requests and BeautifulSoup packages. It shows how to extract and clean book data, organize the results in a pandas DataFrame, and visualize the collected prices. It also discusses limitations and responsible web scraping.",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Data Acquisition and Engineering</span>"
     ]
@@ -174,7 +174,7 @@
     "href": "chapters/data-wrangling-visualization.html",
     "title": "3  Data Wrangling and Visualization",
     "section": "",
-    "text": "3.1 Data Manipulation with Pandas\nThis chapter follows data from preparation to visualization. It starts with data manipulation in pandas, then moves from reading a plot to building graphics with Plotnine and mapping spatial data.\nTopic presentation: Data Manipulation with Pandas by Enrico Ong\nThis presentation uses FiveThirtyEight’s college majors data to show four pandas verbs: select, filter, create, and group. It ends by checking how many rows each summary used and what the result does not show.",
+    "text": "3.1 Data Manipulation with Pandas\nThis chapter follows data from preparation to visualization. It starts with data manipulation in pandas, then moves from reading a plot to building graphics with Plotnine and mapping spatial data.\nPresentation by Enrico Ong.\nUses FiveThirtyEight’s college majors data to show four pandas verbs: select, filter, create, and group. It ends by checking how many rows each summary used and what the result does not show.",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Data Wrangling and Visualization</span>"
     ]
@@ -184,7 +184,7 @@
     "href": "chapters/data-wrangling-visualization.html#reading-a-plot",
     "title": "3  Data Wrangling and Visualization",
     "section": "3.2 Reading a Plot",
-    "text": "3.2 Reading a Plot\nTopic example: Reading a plot\nThis example demonstrates a focused explanation, a reproducible figure, and careful interpretation of association and causation.",
+    "text": "3.2 Reading a Plot\nExample presentation.\nDemonstrates a focused explanation, a reproducible figure, and careful interpretation of association and causation.",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Data Wrangling and Visualization</span>"
     ]
@@ -194,7 +194,7 @@
     "href": "chapters/data-wrangling-visualization.html#grammar-of-graphics-with-plotnine",
     "title": "3  Data Wrangling and Visualization",
     "section": "3.3 Grammar of Graphics with Plotnine",
-    "text": "3.3 Grammar of Graphics with Plotnine\nTopic presentation: Grammar of Graphics with Plotnine by Erik Chervonny\nThis presentation uses illegal parking requests data that was extracted from 311 service requests from NYC open source public data. It shows how to use functions from the plotnine package library to build modular plots and explains its advantages over traditional methods.",
+    "text": "3.3 Grammar of Graphics with Plotnine\nPresentation by Erik Chervonny.\nUses illegal parking requests data that was extracted from 311 service requests from NYC open source public data. It shows how to use functions from the plotnine package library to build modular plots and explains its advantages over traditional methods.",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Data Wrangling and Visualization</span>"
     ]
@@ -204,7 +204,7 @@
     "href": "chapters/data-wrangling-visualization.html#visualizing-spatial-data",
     "title": "3  Data Wrangling and Visualization",
     "section": "3.4 Visualizing Spatial Data",
-    "text": "3.4 Visualizing Spatial Data\nTopic presentation: Visualizing Spatial Data\nThis presentation uses Python and GeoPandas to map population density across Connecticut’s eight counties. It demonstrates how geographic boundary data and population statistics can be combined to create a choropleth map and communicate spatial variation.",
+    "text": "3.4 Visualizing Spatial Data\nPresentation by Katerina Anikeev.\nUses Python and GeoPandas to map population density across Connecticut’s eight counties. It demonstrates how geographic boundary data and population statistics can be combined to create a choropleth map and communicate spatial variation.",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Data Wrangling and Visualization</span>"
     ]
@@ -214,7 +214,7 @@
     "href": "chapters/statistical-modeling.html",
     "title": "4  Statistical Modeling and Machine Learning",
     "section": "",
-    "text": "4.1 Perfect Separation in Logistic Regression\nThe presentations in this chapter cover supervised learning, unsupervised learning, and statistical inference. The supervised learning topics begin with perfect separation in logistic regression and end with decision trees and two ensembles built from trees. The unsupervised learning topics pair two approaches to dimension reduction before turning to clustering. The chapter closes with false discovery rate control for multiple testing.\nTopic presentation: Perfect Separation in Logistic Regression by Carter Morissette\nThis presentation simulates a pass/fail example where one cutoff splits the outcomes perfectly, so logistic regression has no finite best slope. It shows the warning signs, then compares a ridge penalty and merged categories as fixes and previews Firth’s method.",
+    "text": "4.1 Perfect Separation in Logistic Regression\nThe presentations in this chapter cover supervised learning, unsupervised learning, and statistical inference. The supervised learning topics begin with perfect separation in logistic regression and end with decision trees and two ensembles built from trees. The unsupervised learning topics pair two approaches to dimension reduction before turning to clustering. The chapter closes with false discovery rate control for multiple testing.\nPresentation by Carter Morissette.\nSimulates a pass/fail example where one cutoff splits the outcomes perfectly, so logistic regression has no finite best slope. It shows the warning signs, then compares a ridge penalty and merged categories as fixes and previews Firth’s method.",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Statistical Modeling and Machine Learning</span>"
     ]
@@ -224,7 +224,7 @@
     "href": "chapters/statistical-modeling.html#naive-bayes",
     "title": "4  Statistical Modeling and Machine Learning",
     "section": "4.2 Naive Bayes",
-    "text": "4.2 Naive Bayes\nTopic presentation: Naive Bayes by Nicholas Tria\nThe Naive Bayes presentation introduces the classifier, which uses Bayes’ Theorem as the basis for probabilistic classification. It demonstrates Gaussian and Multinomial Naive Bayes using examples, interprets results, and explains limitations and takeaways.",
+    "text": "4.2 Naive Bayes\nPresentation by Nicholas Tria.\nShows how Bayes’ theorem can be used for probabilistic classification. It demonstrates Gaussian and Multinomial Naive Bayes using examples, interprets results, and explains limitations and takeaways.",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Statistical Modeling and Machine Learning</span>"
     ]
@@ -234,7 +234,7 @@
     "href": "chapters/statistical-modeling.html#support-vector-machines",
     "title": "4  Statistical Modeling and Machine Learning",
     "section": "4.3 Support Vector Machines",
-    "text": "4.3 Support Vector Machines\nTopic presentation: Support Vector Machines by Elizabeth Horan\nThis presentation introduces classification using maximum-margin boundaries and kernel methods. It contrasts hard and soft margins, then uses simulated data shaped like two interleaving moons to show how kernels can produce curved decision boundaries. A separate example uses cross-validation to tune the model before measuring accuracy on held-out data.",
+    "text": "4.3 Support Vector Machines\nPresentation by Elizabeth Horan.\nIntroduces classification using maximum-margin boundaries and kernel methods. It contrasts hard and soft margins, then uses simulated data shaped like two interleaving moons to show how kernels can produce curved decision boundaries. A separate example uses cross-validation to tune the model before measuring accuracy on held-out data.",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Statistical Modeling and Machine Learning</span>"
     ]
@@ -244,7 +244,7 @@
     "href": "chapters/statistical-modeling.html#decision-trees",
     "title": "4  Statistical Modeling and Machine Learning",
     "section": "4.4 Decision Trees",
-    "text": "4.4 Decision Trees\nTopic presentation: Decision Trees by Mahiba Mansur\nThe decision-tree presentation fits a small classifier using request fields available at creation, compares it with a majority baseline, and explains why accuracy alone can hide missed Illegal Parking requests.",
+    "text": "4.4 Decision Trees\nPresentation by Mahiba Mansur.\nFits a small classifier using request fields available at creation, compares it with a majority baseline, and explains why accuracy alone can hide missed Illegal Parking requests.",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Statistical Modeling and Machine Learning</span>"
     ]
@@ -254,7 +254,7 @@
     "href": "chapters/statistical-modeling.html#random-forest",
     "title": "4  Statistical Modeling and Machine Learning",
     "section": "4.5 Random Forest",
-    "text": "4.5 Random Forest\nTopic presentation: Random Forest by Sadie Bucco\nThe random forest presentation explains how bootstrapping and feature subsampling improve on single decision trees. It walks through a classification example in Python using NYC 311 Service Request data, covers evaluation metrics and grid-search tuning, and closes with the method’s limitations.",
+    "text": "4.5 Random Forest\nPresentation by Sadie Bucco.\nExplains how bootstrapping and feature subsampling improve on single decision trees. It walks through a classification example in Python using NYC 311 Service Request data, covers evaluation metrics and grid-search tuning, and closes with the method’s limitations.",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Statistical Modeling and Machine Learning</span>"
     ]
@@ -264,7 +264,7 @@
     "href": "chapters/statistical-modeling.html#gradient-boosting",
     "title": "4  Statistical Modeling and Machine Learning",
     "section": "4.6 Gradient Boosting",
-    "text": "4.6 Gradient Boosting\nTopic presentation: Gradient Boosting by Ismail Kiani\nThis presentation explains how decision trees sequentially correct prediction errors. It demonstrates the method using data from 442 diabetes patients and shows how one boosting iteration reduces training mean squared error by 20.88%.",
+    "text": "4.6 Gradient Boosting\nPresentation by Ismail Kiani.\nExplains how decision trees sequentially correct prediction errors. It demonstrates the method using data from 442 diabetes patients and shows how one boosting iteration reduces training mean squared error by 20.88%.",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Statistical Modeling and Machine Learning</span>"
     ]
@@ -274,7 +274,7 @@
     "href": "chapters/statistical-modeling.html#principal-component-analysis-pca",
     "title": "4  Statistical Modeling and Machine Learning",
     "section": "4.7 Principal Component Analysis (PCA)",
-    "text": "4.7 Principal Component Analysis (PCA)\nTopic presentation: Principal Component Analysis (PCA) by Isaac Chok\nThe PCA presentation summarizes eight overlapping measures of NYC illegal-parking requests for 132 ZIP areas. It standardizes the columns, reads the scree plot and loadings, and shows that the first component tracks household car ownership, a census variable held out of the fit. It ends with the cost of skipping standardization and other common mistakes.",
+    "text": "4.7 Principal Component Analysis (PCA)\nPresentation by Isaac Chok.\nSummarizes eight overlapping measures of NYC illegal-parking requests for 132 ZIP areas. It standardizes the columns, reads the scree plot and loadings, and shows that the first component tracks household car ownership, a census variable held out of the fit. It ends with the cost of skipping standardization and other common mistakes.",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Statistical Modeling and Machine Learning</span>"
     ]
@@ -284,7 +284,7 @@
     "href": "chapters/statistical-modeling.html#multidimensional-scaling",
     "title": "4  Statistical Modeling and Machine Learning",
     "section": "4.8 Multidimensional Scaling",
-    "text": "4.8 Multidimensional Scaling\nTopic presentation: Multidimensional Scaling by Mikaela Hartman\nThis presentation introduces multidimensional scaling, a tool for modeling high-dimensional pairwise data in a low-dimensional space. It includes one low-dimensional and one high-dimensional example of metric multidimensional scaling and discusses limitations of the method.",
+    "text": "4.8 Multidimensional Scaling\nPresentation by Mikaela Hartman.\nShows how pairwise distances can be represented in a lower-dimensional space. It includes one low-dimensional and one high-dimensional example of metric multidimensional scaling and discusses limitations of the method.",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Statistical Modeling and Machine Learning</span>"
     ]
@@ -294,7 +294,7 @@
     "href": "chapters/statistical-modeling.html#k-means-clustering",
     "title": "4  Statistical Modeling and Machine Learning",
     "section": "4.9 K-Means Clustering",
-    "text": "4.9 K-Means Clustering\nTopic presentation: K-Means Clustering by Adam Fontana\nThis presentation introduces K-means clustering by grouping simulated points with scikit-learn. It shows how the algorithm alternates between assigning points to their nearest cluster center and recomputing the centers. The presentation uses the elbow method to examine how the within-cluster sum of squares changes as the number of clusters increases.",
+    "text": "4.9 K-Means Clustering\nPresentation by Adam Fontana.\nGroups simulated points with scikit-learn. It shows how the algorithm alternates between assigning points to their nearest cluster center and recomputing the centers. The presentation uses the elbow method to examine how the within-cluster sum of squares changes as the number of clusters increases.",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Statistical Modeling and Machine Learning</span>"
     ]
@@ -304,7 +304,7 @@
     "href": "chapters/statistical-modeling.html#fdr-control",
     "title": "4  Statistical Modeling and Machine Learning",
     "section": "4.10 FDR Control",
-    "text": "4.10 FDR Control\nTopic presentation: FDR Control by Ruveyda Maras\nThis presentation introduces the Benjamini-Hochberg procedure for controlling the false discovery rate when testing many hypotheses. It shows how to apply the procedure to ordered p-values by hand and in Python. Repeated simulations compare independent and correlated tests and illustrate how dependence can affect the results.",
+    "text": "4.10 FDR Control\nPresentation by Ruveyda Maras.\nIntroduces the Benjamini-Hochberg procedure for testing many hypotheses. It shows how to apply the procedure to ordered p-values by hand and in Python. Repeated simulations compare independent and correlated tests and illustrate how dependence can affect the results.",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Statistical Modeling and Machine Learning</span>"
     ]
@@ -354,7 +354,7 @@
     "href": "chapters/final-project-presentations.html",
     "title": "6  Presentations and Final Projects",
     "section": "",
-    "text": "6.1 Presentation Skills for Data Science\nFinal-project presentations report an original data-science project. They are different from topic presentations: a topic presentation teaches a method or idea, while a final-project presentation explains a question, data, analysis, evidence, limitations, and conclusions.\nEach accepted presentation has its source in final/&lt;project-name&gt;/index.qmd. The rendered deck is linked below after the project is accepted.\nThe chapter starts with planning a presentation and building slides in Quarto. It then shows two instructor examples and lists accepted student projects.\nPresentation-skills example: Presentation skills for data science\nThis example focuses on clear stories, readable slides, effective delivery, and claims that are proportionate to the evidence.",
+    "text": "6.1 Presentation Skills for Data Science\nFinal-project presentations report an original data-science project. They are different from topic presentations: a topic presentation teaches a method or idea, while a final-project presentation explains a question, data, analysis, evidence, limitations, and conclusions.\nEach accepted presentation has its source in final/&lt;project-name&gt;/index.qmd. The rendered deck is linked below after the project is accepted.\nThe chapter starts with planning a presentation and building slides in Quarto. It then shows two instructor examples and lists accepted student projects.\nExample presentation.\nCovers clear stories, readable slides, effective delivery, and claims that are proportionate to the evidence.",
     "crumbs": [
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Presentations and Final Projects</span>"
     ]
@@ -364,7 +364,7 @@
     "href": "chapters/final-project-presentations.html#creating-presentations-with-quarto",
     "title": "6  Presentations and Final Projects",
     "section": "6.2 Creating Presentations with Quarto",
-    "text": "6.2 Creating Presentations with Quarto\nExample presentation: Creating presentations with Quarto\nThis example introduces RevealJS presentations in Quarto, including slide structure, executable Python code, figures, and a pre-submission rendering check.",
+    "text": "6.2 Creating Presentations with Quarto\nExample presentation.\nShows how to structure a RevealJS deck, include executable Python code and figures, and check the rendered slides before submission.",
     "crumbs": [
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Presentations and Final Projects</span>"
     ]
