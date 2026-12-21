@@ -152,7 +152,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/final-project-presentations.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Final Project Presentations</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Presentations and Final Projects</span></span></a>
   </div>
 </li>
     </ul>
@@ -160,8 +160,16 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#working-with-an-api" id="toc-working-with-an-api" class="nav-link active" data-scroll-target="#working-with-an-api"><span class="header-section-number">2.1</span> Working with an API</a></li>
+  <li><a href="#accessing-us-census-data" id="toc-accessing-us-census-data" class="nav-link" data-scroll-target="#accessing-us-census-data"><span class="header-section-number">2.2</span> Accessing US Census Data</a></li>
+  <li><a href="#web-scraping-with-python" id="toc-web-scraping-with-python" class="nav-link" data-scroll-target="#web-scraping-with-python"><span class="header-section-number">2.3</span> Web Scraping with Python</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -185,13 +193,24 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Student presentations in this chapter concern obtaining, exchanging, storing, and programmatically accessing data.</p>
+<p>This chapter introduces two ways to collect data from the web. It starts with a general example of working with an application programming interface (API), then applies that workflow to U.S. Census data. The chapter closes with web scraping, where the example extracts data from pages.</p>
+<section id="working-with-an-api" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="working-with-an-api"><span class="header-section-number">2.1</span> Working with an API</h2>
 <p><strong>Topic example:</strong> <a href="../topic/api/">Working with an API</a></p>
 <p>This example shows how to separate a documented data request from the analysis and how to avoid exposing credentials or depending unnecessarily on a live service.</p>
+</section>
+<section id="accessing-us-census-data" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="accessing-us-census-data"><span class="header-section-number">2.2</span> Accessing US Census Data</h2>
 <p><strong>Topic presentation:</strong> <a href="../topic/amanda-noe-census-data/">Accessing US Census Data</a> by Amanda Noe</p>
 <p>This presentation introduces Census data sources and demonstrates using the Census API in Python, loading an API key from a local <code>.env</code> file, and converting returned data into pandas data frames for plots and maps.</p>
+</section>
+<section id="web-scraping-with-python" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="web-scraping-with-python"><span class="header-section-number">2.3</span> Web Scraping with Python</h2>
+<p><strong>Topic presentation:</strong> <a href="../topic/distefano-web-scraping/">Web Scraping with Python</a> by Cristian Distefano</p>
+<p>This presentation demonstrates how to collect information from webpages using Python’s requests and BeautifulSoup packages. It shows how to extract and clean book data, organize the results in a pandas DataFrame, and visualize the collected prices. It also discusses limitations and responsible web scraping.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

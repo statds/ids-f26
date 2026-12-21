@@ -24,7 +24,7 @@
     "href": "index.html#collaborative-notes",
     "title": "Introduction to Data Science",
     "section": "Collaborative Notes",
-    "text": "Collaborative Notes\nThe Fall 2026 collaborative notes supplement the instructor-authored Introduction to Data Science book. They give students a real opportunity to contribute to a public resource for future readers and to practice the contribution and review process used in open-source projects.\nThe notes are maintained in the ids-f26 repository. Students contribute through topic branches and pull requests. The repository contains two kinds of presentation. A topic presentation explains a method or idea and belongs under topic/; a final-project presentation reports an original project and belongs under final/.\nEach topic presentation needs a short catalog entry in its relevant topical chapter. Final-project presentations are collected in the Final Project Presentations chapter. In both cases, the slide deck is the substantive contribution; contributors do not need to rewrite slides as prose.\nThe topical chapters and final-project chapter organize and link to presentations; they do not duplicate the instructor book.",
+    "text": "Collaborative Notes\nThe Fall 2026 collaborative notes supplement the instructor-authored Introduction to Data Science book. They give students a real opportunity to contribute to a public resource for future readers and to practice the contribution and review process used in open-source projects.\nThe notes are maintained in the ids-f26 repository. Students contribute through topic branches and pull requests. The repository contains two kinds of presentation. A topic presentation explains a method or idea and belongs under topic/; a final-project presentation reports an original project and belongs under final/.\nEach topic presentation needs a short catalog entry in its relevant topical chapter. Final-project presentations are collected in the Presentations and Final Projects chapter. In both cases, the slide deck is the substantive contribution; contributors do not need to rewrite slides as prose.\nThe midterm project comes before the presentation chapters. The student topics then follow the data science workflow, from data acquisition through wrangling and visualization and statistical modeling. Advanced methods and artificial intelligence build on these topics. The book closes with presentation guidance and examples in Presentations and Final Projects.",
     "crumbs": [
       "Introduction"
     ]
@@ -74,7 +74,7 @@
     "href": "index.html#topic-presentations",
     "title": "Introduction to Data Science",
     "section": "Topic Presentations",
-    "text": "Topic Presentations\nThe private course syllabus contains the official assessment policies for topic presentations. This public chapter also provides the working rubric so that contributors understand what makes a strong presentation, pull request, and revision.\n\nTopic Presentation Rubric\nTopic presentations are worth 20 points. A topic presentation is a focused teaching contribution, not a final research project; original data, advanced methods, and novel findings are not required.\n\nApproval and preview: 4 points. The topic is focused and appropriate, the proposed approach is approved, the preview is submitted on time, and the deck is sufficiently complete to review. Sources should be identified, and examples should run when computation is part of the presentation.\nOral presentation: 10 points. The presentation motivates the topic and explains its main idea accurately (3 points), develops a useful example and interprets its output correctly (3 points), discusses limitations, common mistakes, and specific takeaways (2 points), and uses readable slides with clear, organized, and engaging delivery (2 points).\nPull request and revision: 6 points. The source is organized, reproducible, and properly attributed (2 points); the contributor responds to review with a meaningful revision and maintains a focused pull request (2 points); and the final source and topical catalog entry are complete and correctly linked (2 points).\n\n\n\nPresentation Order\nThe topic presentation order was set in class. Each student contributed one digit to the random seed, and the same seed reproduces the order on every render.\n\nimport csv\n\nwith open(\"roster.txt\", newline=\"\") as file:\n    roster = csv.DictReader(file, delimiter=\"\\t\")\n    presenters = [\n        f\"{row['Last Name']}, {row['First Name']}\"\n        for row in roster\n    ]\n\nimport random\n\n## seed jointly set by the class on 09/16/26,\n## with one digit from each student in class\nrandom.seed(1623 + 4958 + 3751 + 55)\nrandom.sample(presenters, len(presenters))\n\n['Liu, Ethan',\n 'Noe, Amanda',\n 'Anikeev, Katerina',\n 'Chervonny, Erik',\n 'Mansur, Mahiba',\n 'Ong, Enrico',\n 'Chok, Isaac',\n 'Wang, Chaoyang',\n 'Bucco, Sadie',\n 'Tria, Nicholas',\n 'Parkins, Jack',\n 'Fontana, Adam',\n 'Horan, Elizabeth',\n 'Distefano, Cristian',\n 'Nair, Pardhip',\n 'Morissette, Carter',\n 'Maras, Ruveyda',\n 'Wang, Leo',\n 'Choudhury, Ruhama',\n 'Hartman, Mikaela',\n 'Kiani, Ismail',\n 'Kelly, Daniel']\n\n\nThe displayed order establishes priority for topic selection and the default sequence for topic presentations. Some topics have prerequisites, so the instructor may adjust the schedule. Students may exchange slots by mutual agreement. Record an approved change through a pull request and notify the instructor.\n\n\nSelecting a Topic and Task Board\nDiscuss your proposed topic with the instructor at least one week before the presentation. Topics may have prerequisites; for example, decision trees should ordinarily precede random forests and gradient boosting. The task board provides possible topics; other topics may be added or refined with approval.\n\nData Acquisition and Engineering\n\nImport and export data\nData formats and Apache Arrow\nDatabase operations with SQL\nAccessing U.S. Census data\nWeb scraping\nWorking with APIs\n\n\n\nData Wrangling and Visualization\n\nData manipulation with pandas\nGrammar of graphics\nInteractive visualization\nVisualizing spatial data\nSpatial data with GeoPandas\nAnimation\nMissing-data methods\n\n\n\nStatistical Modeling and Machine Learning\n\nStatistical analysis for proportions and rates\nLogistic regression and its extensions\nDecision trees\nRandom forests\nGradient boosting\nSupport vector machines\nNaive Bayes\nVariable-importance methods\nK-means clustering\nPrincipal component analysis\nMultidimensional scaling\nt-SNE\nUniform manifold approximation and projection\nFalse-discovery-rate control\n\n\n\nAdvanced Methods and Artificial Intelligence\n\nNeural-network foundations\nDeep learning\nConvolutional and recurrent neural networks\nAutoencoders\nNatural-language processing\nLarge language models\nLLM agents\nAutomatic differentiation\nReinforcement learning\nDeveloping a Python package\n\n\n\nReproducible Communication\n\nMarkdown\nPresentations with Quarto\nEffective data-science communication\nBuilding a personal website with Quarto and GitHub Pages\n\n\n\n\nSchedule\nThe topic presentation schedule follows the seeded order. Topic presentations begin with one presentation per meeting, increase to two, and end with three before the final-project presentation period. October 19 and 21 are reserved for midterm-project work, and the Thanksgiving recess has no classes. Link the topic title to the rendered slides after the student’s contribution is accepted.\n\n\n\nDate\nPresenter\nTopic\n\n\n\n\n09/28\nLiu, Ethan\n[topic]\n\n\n09/30\nNoe, Amanda\nAccessing U.S. Census Data\n\n\n10/05\nAnikeev, Katerina\nVisualizing Spatial Data\n\n\n10/07\nChervonny, Erik\nGrammar of Graphics (ggplot)\n\n\n10/12\nMansur, Mahiba\nDecision Trees\n\n\n10/14\nOng, Enrico\nData Manipulation with Pandas\n\n\n10/19\n—\nMidterm-project week; no topic presentations\n\n\n10/21\n—\nMidterm-project week; no topic presentations\n\n\n10/26\nFontana, Adam\nK-Means Clustering\n\n\n10/28\nWang, Chaoyang\nNeural Network\n\n\n10/28\nBucco, Sadie\nRandom Forests\n\n\n11/02\n–\nNo class in exchange of midterm-project time\n\n\n11/04\nTria, Nicholas\nNaive Bayes\n\n\n11/04\nChok, Isaac\nPrincipal Component Analysis (PCA)\n\n\n11/09\nParkins, Jack\nLLM Agents\n\n\n11/09\nHoran, Elizabeth\nSupport vector machines\n\n\n11/11\nDistefano, Cristian\n[topic]\n\n\n11/11\nNair, Pardhip\n[topic]\n\n\n11/11\nMorissette, Carter\n[topic]\n\n\n11/16\nMaras, Ruveyda\nFalse-discovery-rate control\n\n\n11/16\nWang, Leo\nAgent Skills for Data Science\n\n\n11/16\nChoudhury, Ruhama\nDeep Learning\n\n\n11/18\nHartman, Mikaela\nMultidimensional Scaling\n\n\n11/18\nKiani, Ismail\n[topic]\n\n\n11/18\nKelly, Daniel\nMultiple Imputation for Missing Data\n\n\n\n\n\nFinal Project Presentation Schedule\nThe final-project presentation schedule follows the same seeded student order. The final two instructional weeks and the December 12 meeting, from 10:00 a.m. to noon, are reserved for final presentations. The Final Project Presentations chapter collects links to the rendered decks.\n\n\n\nDate\nPresenter\nProject\n\n\n\n\n11/30\nLiu, Ethan\n[project]\n\n\n11/30\nNoe, Amanda\n[project]\n\n\n11/30\nAnikeev, Katerina\n[project]\n\n\n11/30\nChervonny, Erik\n[project]\n\n\n12/02\nMansur, Mahiba\n[project]\n\n\n12/02\nOng, Enrico\n[project]\n\n\n12/02\nChok, Isaac\n[project]\n\n\n12/02\n\n[project]\n\n\n12/07\nBucco, Sadie\n[project]\n\n\n12/07\nTria, Nicholas\n[project]\n\n\n12/07\nParkins, Jack\n[project]\n\n\n12/07\nFontana, Adam\n[project]\n\n\n12/09\nHoran, Elizabeth\n[project]\n\n\n12/09\nDistefano, Cristian\n[project]\n\n\n12/09\nNair, Pardhip\n[project]\n\n\n12/09\nMorissette, Carter\n[project]\n\n\n12/12 (10:00-12:00)\nMaras, Ruveyda\n[project]\n\n\n12/12 (10:00-12:00)\nWang, Leo\n[project]\n\n\n12/12 (10:00-12:00)\nChoudhury, Ruhama\n[project]\n\n\n12/12 (10:00-12:00)\nHartman, Mikaela\n[project]\n\n\n12/12 (10:00-12:00)\nKiani, Ismail\n[project]\n\n\n12/12 (10:00-12:00)\nKelly, Daniel\n[project]",
+    "text": "Topic Presentations\nThe private course syllabus contains the official assessment policies for topic presentations. This public chapter also provides the working rubric so that contributors understand what makes a strong presentation, pull request, and revision.\n\nTopic Presentation Rubric\nTopic presentations are worth 20 points. A topic presentation is a focused teaching contribution, not a final research project; original data, advanced methods, and novel findings are not required.\n\nApproval and preview: 4 points. The topic is focused and appropriate, the proposed approach is approved, the preview is submitted on time, and the deck is sufficiently complete to review. Sources should be identified, and examples should run when computation is part of the presentation.\nOral presentation: 10 points. The presentation motivates the topic and explains its main idea accurately (3 points), develops a useful example and interprets its output correctly (3 points), discusses limitations, common mistakes, and specific takeaways (2 points), and uses readable slides with clear, organized, and engaging delivery (2 points).\nPull request and revision: 6 points. The source is organized, reproducible, and properly attributed (2 points); the contributor responds to review with a meaningful revision and maintains a focused pull request (2 points); and the final source and topical catalog entry are complete and correctly linked (2 points).\n\n\n\nPresentation Order\nThe topic presentation order was set in class. Each student contributed one digit to the random seed, and the same seed reproduces the order on every render.\n\nimport csv\n\nwith open(\"roster.txt\", newline=\"\") as file:\n    roster = csv.DictReader(file, delimiter=\"\\t\")\n    presenters = [\n        f\"{row['Last Name']}, {row['First Name']}\"\n        for row in roster\n    ]\n\nimport random\n\n## seed jointly set by the class on 09/16/26,\n## with one digit from each student in class\nrandom.seed(1623 + 4958 + 3751 + 55)\nrandom.sample(presenters, len(presenters))\n\n['Liu, Ethan',\n 'Noe, Amanda',\n 'Anikeev, Katerina',\n 'Chervonny, Erik',\n 'Mansur, Mahiba',\n 'Ong, Enrico',\n 'Chok, Isaac',\n 'Wang, Chaoyang',\n 'Bucco, Sadie',\n 'Tria, Nicholas',\n 'Parkins, Jack',\n 'Fontana, Adam',\n 'Horan, Elizabeth',\n 'Distefano, Cristian',\n 'Nair, Pardhip',\n 'Morissette, Carter',\n 'Maras, Ruveyda',\n 'Wang, Leo',\n 'Choudhury, Ruhama',\n 'Hartman, Mikaela',\n 'Kiani, Ismail',\n 'Kelly, Daniel']\n\n\nThe displayed order establishes priority for topic selection and the default sequence for topic presentations. Some topics have prerequisites, so the instructor may adjust the schedule. Students may exchange slots by mutual agreement. Record an approved change through a pull request and notify the instructor.\n\n\nSelecting a Topic and Task Board\nDiscuss your proposed topic with the instructor at least one week before the presentation. Topics may have prerequisites; for example, decision trees should ordinarily precede random forests and gradient boosting. The task board provides possible topics; other topics may be added or refined with approval.\n\nData Acquisition and Engineering\n\nImport and export data\nData formats and Apache Arrow\nDatabase operations with SQL\nAccessing U.S. Census data\nWeb scraping\nWorking with APIs\n\n\n\nData Wrangling and Visualization\n\nData manipulation with pandas\nGrammar of graphics\nInteractive visualization\nVisualizing spatial data\nSpatial data with GeoPandas\nAnimation\nMissing-data methods\n\n\n\nStatistical Modeling and Machine Learning\n\nStatistical analysis for proportions and rates\nLogistic regression and its extensions\nDecision trees\nRandom forests\nGradient boosting\nSupport vector machines\nNaive Bayes\nVariable-importance methods\nK-means clustering\nPrincipal component analysis\nMultidimensional scaling\nt-SNE\nUniform manifold approximation and projection\nFalse-discovery-rate control\n\n\n\nAdvanced Methods and Artificial Intelligence\n\nNeural-network foundations\nDeep learning\nConvolutional and recurrent neural networks\nAutoencoders\nNatural-language processing\nLarge language models\nLLM agents\nAutomatic differentiation\nReinforcement learning\nDeveloping a Python package\n\n\n\nReproducible Communication\n\nMarkdown\nPresentations with Quarto\nEffective data-science communication\nBuilding a personal website with Quarto and GitHub Pages\n\n\n\n\nSchedule\nThe topic presentation schedule follows the seeded order. Topic presentations begin with one presentation per meeting, increase to two, and end with three before the final-project presentation period. October 19 and 21 are reserved for midterm-project work, and the Thanksgiving recess has no classes. Link the topic title to the rendered slides after the student’s contribution is accepted.\n\n\n\nDate\nPresenter\nTopic\n\n\n\n\n09/28\nLiu, Ethan\n[topic]\n\n\n09/30\nNoe, Amanda\nAccessing U.S. Census Data\n\n\n10/05\nAnikeev, Katerina\nVisualizing Spatial Data\n\n\n10/07\nChervonny, Erik\nGrammar of Graphics (ggplot)\n\n\n10/12\nMansur, Mahiba\nDecision Trees\n\n\n10/14\nOng, Enrico\nData Manipulation with Pandas\n\n\n10/19\n—\nMidterm-project week; no topic presentations\n\n\n10/21\n—\nMidterm-project week; no topic presentations\n\n\n10/26\nFontana, Adam\nK-Means Clustering\n\n\n10/28\nWang, Chaoyang\nNeural Network\n\n\n10/28\nBucco, Sadie\nRandom Forests\n\n\n11/02\n–\nNo class in exchange of midterm-project time\n\n\n11/04\nTria, Nicholas\nNaive Bayes\n\n\n11/04\nChok, Isaac\nPrincipal Component Analysis (PCA)\n\n\n11/09\nParkins, Jack\nLLM Agents\n\n\n11/09\nHoran, Elizabeth\nSupport vector machines\n\n\n11/11\nDistefano, Cristian\nWeb Scraping\n\n\n11/11\nNair, Pardhip\n[topic]\n\n\n11/11\nMorissette, Carter\n[topic]\n\n\n11/16\nMaras, Ruveyda\nFalse-discovery-rate control\n\n\n11/16\nWang, Leo\nAgent Skills for Data Science\n\n\n11/16\nChoudhury, Ruhama\nDeep Learning\n\n\n11/18\nHartman, Mikaela\nMultidimensional Scaling\n\n\n11/18\nKiani, Ismail\n[topic]\n\n\n11/18\nKelly, Daniel\nMultiple Imputation for Missing Data\n\n\n\n\n\nFinal Project Presentation Schedule\nThe final-project presentation schedule follows the same seeded student order. The final two instructional weeks and the December 12 meeting, from 10:00 a.m. to noon, are reserved for final presentations. The Presentations and Final Projects chapter collects links to the rendered decks.\n\n\n\nDate\nPresenter\nProject\n\n\n\n\n11/30\nLiu, Ethan\n[project]\n\n\n11/30\nNoe, Amanda\n[project]\n\n\n11/30\nAnikeev, Katerina\n[project]\n\n\n11/30\nChervonny, Erik\n[project]\n\n\n12/02\nMansur, Mahiba\n[project]\n\n\n12/02\nOng, Enrico\n[project]\n\n\n12/02\nChok, Isaac\n[project]\n\n\n12/02\n\n[project]\n\n\n12/07\nBucco, Sadie\n[project]\n\n\n12/07\nTria, Nicholas\n[project]\n\n\n12/07\nParkins, Jack\n[project]\n\n\n12/07\nFontana, Adam\n[project]\n\n\n12/09\nHoran, Elizabeth\n[project]\n\n\n12/09\nDistefano, Cristian\n[project]\n\n\n12/09\nNair, Pardhip\n[project]\n\n\n12/09\nMorissette, Carter\n[project]\n\n\n12/12 (10:00-12:00)\nMaras, Ruveyda\n[project]\n\n\n12/12 (10:00-12:00)\nWang, Leo\n[project]\n\n\n12/12 (10:00-12:00)\nChoudhury, Ruhama\n[project]\n\n\n12/12 (10:00-12:00)\nHartman, Mikaela\n[project]\n\n\n12/12 (10:00-12:00)\nKiani, Ismail\n[project]\n\n\n12/12 (10:00-12:00)\nKelly, Daniel\n[project]",
     "crumbs": [
       "Introduction"
     ]
@@ -84,7 +84,7 @@
     "href": "index.html#contributing-to-the-collaborative-notes",
     "title": "Introduction to Data Science",
     "section": "Contributing to the Collaborative Notes",
-    "text": "Contributing to the Collaborative Notes\nSee the repository’s contribution guide for the detailed presentation, Git, and pull-request workflow.\nUse the following workflow:\n\nSynchronize your local repository with the shared repository.\nCreate and switch to a topic branch.\nCopy and adapt the example directory into topic/ or final/, according to the kind of presentation.\nAdd a short entry to the appropriate topical chapter, or add the final project to the Final Project Presentations chapter.\nActivate the course Python environment when computation is required.\nRender and review the presentation locally.\nMake small commits with informative messages.\nPush the branch and open a pull request.\nRespond to review and revise the contribution as needed.\n\nBefore requesting review, check that the contribution:\n\nis original and properly attributes all sources;\nfollows the example presentation structure and has a matching chapter entry;\nfollows the repository’s file-naming and source-writing conventions, including a line width under 80 characters for prose and Markdown source;\nuses small, meaningful commits throughout the work rather than one large final commit, without creating empty or artificial commits;\nuses BibTeX for scholarly references;\navoids unnecessary external files and large data files;\nuses only images that may legally be redistributed;\nrequests approval for new Python dependencies in ids-book/requirements.txt;\nrenders successfully on the contributor’s computer.\n\nPull requests contain source files, not rendered output. After a pull request is reviewed and merged, the instructor renders the complete notes and all accepted presentations and publishes the unified site.\nEditorial acceptance and course assessment are separate decisions. Assessment emphasizes the contribution process, including meaningful work, appropriate Git usage, responsiveness to review, reproducibility, and constructive feedback to classmates.",
+    "text": "Contributing to the Collaborative Notes\nSee the repository’s contribution guide for the detailed presentation, Git, and pull-request workflow.\nUse the following workflow:\n\nSynchronize your local repository with the shared repository.\nCreate and switch to a topic branch.\nCopy and adapt the example directory into topic/ or final/, according to the kind of presentation.\nAdd a short entry to the appropriate topical chapter, or add the final project to the Presentations and Final Projects chapter.\nActivate the course Python environment when computation is required.\nRender and review the presentation locally.\nMake small commits with informative messages.\nPush the branch and open a pull request.\nRespond to review and revise the contribution as needed.\n\nBefore requesting review, check that the contribution:\n\nis original and properly attributes all sources;\nfollows the example presentation structure and has a matching chapter entry;\nfollows the repository’s file-naming and source-writing conventions, including a line width under 80 characters for prose and Markdown source;\nuses small, meaningful commits throughout the work rather than one large final commit, without creating empty or artificial commits;\nuses BibTeX for scholarly references;\navoids unnecessary external files and large data files;\nuses only images that may legally be redistributed;\nrequests approval for new Python dependencies in ids-book/requirements.txt;\nrenders successfully on the contributor’s computer.\n\nPull requests contain source files, not rendered output. After a pull request is reviewed and merged, the instructor renders the complete notes and all accepted presentations and publishes the unified site.\nEditorial acceptance and course assessment are separate decisions. Assessment emphasizes the contribution process, including meaningful work, appropriate Git usage, responsiveness to review, reproducibility, and constructive feedback to classmates.",
     "crumbs": [
       "Introduction"
     ]
@@ -144,7 +144,27 @@
     "href": "chapters/data-acquisition.html",
     "title": "2  Data Acquisition and Engineering",
     "section": "",
-    "text": "Student presentations in this chapter concern obtaining, exchanging, storing, and programmatically accessing data.\nTopic example: Working with an API\nThis example shows how to separate a documented data request from the analysis and how to avoid exposing credentials or depending unnecessarily on a live service.\nTopic presentation: Accessing US Census Data by Amanda Noe\nThis presentation introduces Census data sources and demonstrates using the Census API in Python, loading an API key from a local .env file, and converting returned data into pandas data frames for plots and maps.",
+    "text": "2.1 Working with an API\nThis chapter introduces two ways to collect data from the web. It starts with a general example of working with an application programming interface (API), then applies that workflow to U.S. Census data. The chapter closes with web scraping, where the example extracts data from pages.\nTopic example: Working with an API\nThis example shows how to separate a documented data request from the analysis and how to avoid exposing credentials or depending unnecessarily on a live service.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Data Acquisition and Engineering</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/data-acquisition.html#accessing-us-census-data",
+    "href": "chapters/data-acquisition.html#accessing-us-census-data",
+    "title": "2  Data Acquisition and Engineering",
+    "section": "2.2 Accessing US Census Data",
+    "text": "2.2 Accessing US Census Data\nTopic presentation: Accessing US Census Data by Amanda Noe\nThis presentation introduces Census data sources and demonstrates using the Census API in Python, loading an API key from a local .env file, and converting returned data into pandas data frames for plots and maps.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Data Acquisition and Engineering</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/data-acquisition.html#web-scraping-with-python",
+    "href": "chapters/data-acquisition.html#web-scraping-with-python",
+    "title": "2  Data Acquisition and Engineering",
+    "section": "2.3 Web Scraping with Python",
+    "text": "2.3 Web Scraping with Python\nTopic presentation: Web Scraping with Python by Cristian Distefano\nThis presentation demonstrates how to collect information from webpages using Python’s requests and BeautifulSoup packages. It shows how to extract and clean book data, organize the results in a pandas DataFrame, and visualize the collected prices. It also discusses limitations and responsible web scraping.",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Data Acquisition and Engineering</span>"
     ]
@@ -154,7 +174,37 @@
     "href": "chapters/data-wrangling-visualization.html",
     "title": "3  Data Wrangling and Visualization",
     "section": "",
-    "text": "3.1 Creating Presentations with Quarto\nStudent presentations in this chapter concern transforming, summarizing, and communicating data through tables and graphics.\nExample presentation: Creating presentations with Quarto\nThis example introduces RevealJS presentations in Quarto, including slide structure, executable Python code, figures, and a pre-submission rendering check.\nPresentation-skills example: Presentation skills for data science\nThis example focuses on clear stories, readable slides, effective delivery, and claims that are proportionate to the evidence.\nTopic example: Reading a plot\nThis example demonstrates a focused explanation, a reproducible figure, and careful interpretation of association and causation.\nTopic presentation: Data Manipulation with Pandas by Enrico Ong\nPresented by Enrico Ong. This presentation uses FiveThirtyEight’s college majors data to show four pandas verbs: select, filter, create, and group. It ends by checking how many rows each summary used and what the result does not show.\nTopic presentation: Visualizing Spatial Data\nThis presentation uses Python and GeoPandas to map population density across Connecticut’s eight counties. It demonstrates how geographic boundary data and population statistics can be combined to create a choropleth map and communicate spatial variation.\nTopic presentation: Grammar of Graphics with Plotnine by Erik Chervonny\nThis presentation uses illegal parking requests data that was extracted from 311 service requests from NYC open source public data. It shows how to use functions from the plotnine package library to build modular plots and explains its advantages over traditional methods.",
+    "text": "3.1 Data Manipulation with Pandas\nThis chapter follows data from preparation to visualization. It starts with data manipulation in pandas, then moves from reading a plot to building graphics with Plotnine and mapping spatial data.\nTopic presentation: Data Manipulation with Pandas by Enrico Ong\nThis presentation uses FiveThirtyEight’s college majors data to show four pandas verbs: select, filter, create, and group. It ends by checking how many rows each summary used and what the result does not show.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Data Wrangling and Visualization</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/data-wrangling-visualization.html#reading-a-plot",
+    "href": "chapters/data-wrangling-visualization.html#reading-a-plot",
+    "title": "3  Data Wrangling and Visualization",
+    "section": "3.2 Reading a Plot",
+    "text": "3.2 Reading a Plot\nTopic example: Reading a plot\nThis example demonstrates a focused explanation, a reproducible figure, and careful interpretation of association and causation.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Data Wrangling and Visualization</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/data-wrangling-visualization.html#grammar-of-graphics-with-plotnine",
+    "href": "chapters/data-wrangling-visualization.html#grammar-of-graphics-with-plotnine",
+    "title": "3  Data Wrangling and Visualization",
+    "section": "3.3 Grammar of Graphics with Plotnine",
+    "text": "3.3 Grammar of Graphics with Plotnine\nTopic presentation: Grammar of Graphics with Plotnine by Erik Chervonny\nThis presentation uses illegal parking requests data that was extracted from 311 service requests from NYC open source public data. It shows how to use functions from the plotnine package library to build modular plots and explains its advantages over traditional methods.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Data Wrangling and Visualization</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/data-wrangling-visualization.html#visualizing-spatial-data",
+    "href": "chapters/data-wrangling-visualization.html#visualizing-spatial-data",
+    "title": "3  Data Wrangling and Visualization",
+    "section": "3.4 Visualizing Spatial Data",
+    "text": "3.4 Visualizing Spatial Data\nTopic presentation: Visualizing Spatial Data\nThis presentation uses Python and GeoPandas to map population density across Connecticut’s eight counties. It demonstrates how geographic boundary data and population statistics can be combined to create a choropleth map and communicate spatial variation.",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Data Wrangling and Visualization</span>"
     ]
@@ -164,7 +214,97 @@
     "href": "chapters/statistical-modeling.html",
     "title": "4  Statistical Modeling and Machine Learning",
     "section": "",
-    "text": "Student presentations in this chapter concern statistical reasoning, prediction, dimension reduction, clustering, and supervised learning.\n\n\n\nPresentation\nPresenter\nDescription\n\n\n\n\nDecision Trees\nMahiba Mansur\nClassification.\n\n\nPerfect Separation in Logistic Regression\nCarter Morissette\nLimits of logistic regression.\n\n\n\nThe decision-tree presentation fits a small classifier using request fields available at creation, compares it with a majority baseline, and explains why accuracy alone can hide missed Illegal Parking requests.\nThe perfect-separation presentation simulates a pass/fail example where one cutoff splits the outcomes perfectly, so logistic regression has no finite best slope. It shows the warning signs, then compares a ridge penalty and merged categories as fixes and previews Firth’s method.",
+    "text": "4.1 Perfect Separation in Logistic Regression\nThe presentations in this chapter cover supervised learning, unsupervised learning, and statistical inference. The supervised learning topics begin with perfect separation in logistic regression and end with decision trees and two ensembles built from trees. The unsupervised learning topics pair two approaches to dimension reduction before turning to clustering. The chapter closes with false discovery rate control for multiple testing.\nTopic presentation: Perfect Separation in Logistic Regression by Carter Morissette\nThis presentation simulates a pass/fail example where one cutoff splits the outcomes perfectly, so logistic regression has no finite best slope. It shows the warning signs, then compares a ridge penalty and merged categories as fixes and previews Firth’s method.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Statistical Modeling and Machine Learning</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/statistical-modeling.html#naive-bayes",
+    "href": "chapters/statistical-modeling.html#naive-bayes",
+    "title": "4  Statistical Modeling and Machine Learning",
+    "section": "4.2 Naive Bayes",
+    "text": "4.2 Naive Bayes\nTopic presentation: Naive Bayes by Nicholas Tria\nThe Naive Bayes presentation introduces the classifier, which uses Bayes’ Theorem as the basis for probabilistic classification. It demonstrates Gaussian and Multinomial Naive Bayes using examples, interprets results, and explains limitations and takeaways.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Statistical Modeling and Machine Learning</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/statistical-modeling.html#support-vector-machines",
+    "href": "chapters/statistical-modeling.html#support-vector-machines",
+    "title": "4  Statistical Modeling and Machine Learning",
+    "section": "4.3 Support Vector Machines",
+    "text": "4.3 Support Vector Machines\nTopic presentation: Support Vector Machines by Elizabeth Horan\nThis presentation introduces classification using maximum-margin boundaries and kernel methods. It contrasts hard and soft margins, then uses simulated data shaped like two interleaving moons to show how kernels can produce curved decision boundaries. A separate example uses cross-validation to tune the model before measuring accuracy on held-out data.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Statistical Modeling and Machine Learning</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/statistical-modeling.html#decision-trees",
+    "href": "chapters/statistical-modeling.html#decision-trees",
+    "title": "4  Statistical Modeling and Machine Learning",
+    "section": "4.4 Decision Trees",
+    "text": "4.4 Decision Trees\nTopic presentation: Decision Trees by Mahiba Mansur\nThe decision-tree presentation fits a small classifier using request fields available at creation, compares it with a majority baseline, and explains why accuracy alone can hide missed Illegal Parking requests.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Statistical Modeling and Machine Learning</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/statistical-modeling.html#random-forest",
+    "href": "chapters/statistical-modeling.html#random-forest",
+    "title": "4  Statistical Modeling and Machine Learning",
+    "section": "4.5 Random Forest",
+    "text": "4.5 Random Forest\nTopic presentation: Random Forest by Sadie Bucco\nThe random forest presentation explains how bootstrapping and feature subsampling improve on single decision trees. It walks through a classification example in Python using NYC 311 Service Request data, covers evaluation metrics and grid-search tuning, and closes with the method’s limitations.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Statistical Modeling and Machine Learning</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/statistical-modeling.html#gradient-boosting",
+    "href": "chapters/statistical-modeling.html#gradient-boosting",
+    "title": "4  Statistical Modeling and Machine Learning",
+    "section": "4.6 Gradient Boosting",
+    "text": "4.6 Gradient Boosting\nTopic presentation: Gradient Boosting by Ismail Kiani\nThis presentation explains how decision trees sequentially correct prediction errors. It demonstrates the method using data from 442 diabetes patients and shows how one boosting iteration reduces training mean squared error by 20.88%.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Statistical Modeling and Machine Learning</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/statistical-modeling.html#principal-component-analysis-pca",
+    "href": "chapters/statistical-modeling.html#principal-component-analysis-pca",
+    "title": "4  Statistical Modeling and Machine Learning",
+    "section": "4.7 Principal Component Analysis (PCA)",
+    "text": "4.7 Principal Component Analysis (PCA)\nTopic presentation: Principal Component Analysis (PCA) by Isaac Chok\nThe PCA presentation summarizes eight overlapping measures of NYC illegal-parking requests for 132 ZIP areas. It standardizes the columns, reads the scree plot and loadings, and shows that the first component tracks household car ownership, a census variable held out of the fit. It ends with the cost of skipping standardization and other common mistakes.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Statistical Modeling and Machine Learning</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/statistical-modeling.html#multidimensional-scaling",
+    "href": "chapters/statistical-modeling.html#multidimensional-scaling",
+    "title": "4  Statistical Modeling and Machine Learning",
+    "section": "4.8 Multidimensional Scaling",
+    "text": "4.8 Multidimensional Scaling\nTopic presentation: Multidimensional Scaling by Mikaela Hartman\nThis presentation introduces multidimensional scaling, a tool for modeling high-dimensional pairwise data in a low-dimensional space. It includes one low-dimensional and one high-dimensional example of metric multidimensional scaling and discusses limitations of the method.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Statistical Modeling and Machine Learning</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/statistical-modeling.html#k-means-clustering",
+    "href": "chapters/statistical-modeling.html#k-means-clustering",
+    "title": "4  Statistical Modeling and Machine Learning",
+    "section": "4.9 K-Means Clustering",
+    "text": "4.9 K-Means Clustering\nTopic presentation: K-Means Clustering by Adam Fontana\nThis presentation introduces K-means clustering by grouping simulated points with scikit-learn. It shows how the algorithm alternates between assigning points to their nearest cluster center and recomputing the centers. The presentation uses the elbow method to examine how the within-cluster sum of squares changes as the number of clusters increases.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Statistical Modeling and Machine Learning</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/statistical-modeling.html#fdr-control",
+    "href": "chapters/statistical-modeling.html#fdr-control",
+    "title": "4  Statistical Modeling and Machine Learning",
+    "section": "4.10 FDR Control",
+    "text": "4.10 FDR Control\nTopic presentation: FDR Control by Ruveyda Maras\nThis presentation introduces the Benjamini-Hochberg procedure for controlling the false discovery rate when testing many hypotheses. It shows how to apply the procedure to ordered p-values by hand and in Python. Repeated simulations compare independent and correlated tests and illustrate how dependence can affect the results.",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Statistical Modeling and Machine Learning</span>"
     ]
@@ -174,7 +314,17 @@
     "href": "chapters/advanced-methods-ai.html",
     "title": "5  Advanced Methods and Artificial Intelligence",
     "section": "",
-    "text": "5.1 Introduction to Neural Networks\nStudent presentations in this chapter concern advanced computational methods, deep learning, natural-language processing, and artificial intelligence.\nPresentation by Chaoyang Wang.\nIntroduces neurons, nonlinear activations, forward prediction, and gradient-based training through a small binary-classification example. A reproducible two-moons analysis connects the equations to Python and compares a neural network with a straight-line classifier on held-out data. The presentation closes with limitations and practical takeaways.",
+    "text": "5.1 Introduction to Neural Networks\nThis chapter moves from neural networks to workflows built around large language models. The first two presentations introduce how neural networks learn and then survey deep learning architectures. The last two explain how agents call tools and how reusable skills guide their work.\nPresentation by Chaoyang Wang.\nIntroduces neurons, nonlinear activations, forward prediction, and gradient-based training through a small binary-classification example. A reproducible two-moons analysis connects the equations to Python and compares a neural network with a straight-line classifier on held-out data. The presentation closes with limitations and practical takeaways.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Advanced Methods and Artificial Intelligence</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/advanced-methods-ai.html#deep-learning",
+    "href": "chapters/advanced-methods-ai.html#deep-learning",
+    "title": "5  Advanced Methods and Artificial Intelligence",
+    "section": "5.2 Deep Learning",
+    "text": "5.2 Deep Learning\nPresentation by Ruhama Choudhury.\nExplains what makes a neural network “deep” and surveys eight architectures and the shapes of data each suits. A reproducible handwritten-digit example trains a small network in scikit-learn, interprets its errors, and uses cross-validation to compare layer choices before closing with limitations and takeaways.",
     "crumbs": [
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Advanced Methods and Artificial Intelligence</span>"
     ]
@@ -183,8 +333,8 @@
     "objectID": "chapters/advanced-methods-ai.html#llm-agents",
     "href": "chapters/advanced-methods-ai.html#llm-agents",
     "title": "5  Advanced Methods and Artificial Intelligence",
-    "section": "5.2 LLM Agents",
-    "text": "5.2 LLM Agents\nPresentation by Jack Parkins.\nExplains how a large language model (LLM) agent answers a data question by calling tools in a loop. A scripted teaching example (pre-written model turns, real tools) on simulated stock data steps through the loop, checks the answer with pandas, and shows common failure modes. The presentation closes with how to evaluate an agent using a binomial model and Wilson intervals.",
+    "section": "5.3 LLM Agents",
+    "text": "5.3 LLM Agents\nPresentation by Jack Parkins.\nExplains how a large language model (LLM) agent answers a data question by calling tools in a loop. A scripted teaching example (pre-written model turns, real tools) on simulated stock data steps through the loop, checks the answer with pandas, and shows common failure modes. The presentation closes with how to evaluate an agent using a binomial model and Wilson intervals.",
     "crumbs": [
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Advanced Methods and Artificial Intelligence</span>"
     ]
@@ -193,8 +343,8 @@
     "objectID": "chapters/advanced-methods-ai.html#agent-skills-for-data-science",
     "href": "chapters/advanced-methods-ai.html#agent-skills-for-data-science",
     "title": "5  Advanced Methods and Artificial Intelligence",
-    "section": "5.3 Agent Skills for Data Science",
-    "text": "5.3 Agent Skills for Data Science\nPresentation by Leo Wang.\nExplains reusable agent instructions through code learning, email-based planning, and a brief of important AI events. Small executable examples connect the workflows to checks, limitations, and practical takeaways.",
+    "section": "5.4 Agent Skills for Data Science",
+    "text": "5.4 Agent Skills for Data Science\nPresentation by Leo Wang.\nExplains reusable agent instructions through code learning, email-based planning, and a brief of important AI events. Small executable examples connect the workflows to checks, limitations, and practical takeaways.",
     "crumbs": [
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Advanced Methods and Artificial Intelligence</span>"
     ]
@@ -202,31 +352,41 @@
   {
     "objectID": "chapters/final-project-presentations.html",
     "href": "chapters/final-project-presentations.html",
-    "title": "6  Final Project Presentations",
+    "title": "6  Presentations and Final Projects",
     "section": "",
-    "text": "6.1 Example presentations\nFinal-project presentations report an original data-science project. They are different from topic presentations: a topic presentation teaches a method or idea, while a final-project presentation explains a question, data, analysis, evidence, limitations, and conclusions.\nEach accepted presentation has its source in final/&lt;project-name&gt;/index.qmd. The rendered deck is linked below after the project is accepted.\nThese instructor-created examples demonstrate the expected project narrative.",
+    "text": "6.1 Presentation Skills for Data Science\nFinal-project presentations report an original data-science project. They are different from topic presentations: a topic presentation teaches a method or idea, while a final-project presentation explains a question, data, analysis, evidence, limitations, and conclusions.\nEach accepted presentation has its source in final/&lt;project-name&gt;/index.qmd. The rendered deck is linked below after the project is accepted.\nThe chapter starts with planning a presentation and building slides in Quarto. It then shows two instructor examples and lists accepted student projects.\nPresentation-skills example: Presentation skills for data science\nThis example focuses on clear stories, readable slides, effective delivery, and claims that are proportionate to the evidence.",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Final Project Presentations</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Presentations and Final Projects</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/final-project-presentations.html#creating-presentations-with-quarto",
+    "href": "chapters/final-project-presentations.html#creating-presentations-with-quarto",
+    "title": "6  Presentations and Final Projects",
+    "section": "6.2 Creating Presentations with Quarto",
+    "text": "6.2 Creating Presentations with Quarto\nExample presentation: Creating presentations with Quarto\nThis example introduces RevealJS presentations in Quarto, including slide structure, executable Python code, figures, and a pre-submission rendering check.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Presentations and Final Projects</span>"
     ]
   },
   {
     "objectID": "chapters/final-project-presentations.html#example-presentations",
     "href": "chapters/final-project-presentations.html#example-presentations",
-    "title": "6  Final Project Presentations",
-    "section": "",
-    "text": "Project\nPresenter(s)\nPresentation\n\n\n\n\nHealth survey\nInstructor-created example\nView the slides\n\n\nRental prices\nInstructor-created example\nView the slides",
+    "title": "6  Presentations and Final Projects",
+    "section": "6.3 Example Presentations",
+    "text": "6.3 Example Presentations\nThese instructor-created examples demonstrate the expected project narrative.\n\n\n\nProject\nPresenter(s)\nPresentation\n\n\n\n\nHealth survey\nInstructor-created example\nView the slides\n\n\nRental prices\nInstructor-created example\nView the slides",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Final Project Presentations</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Presentations and Final Projects</span>"
     ]
   },
   {
     "objectID": "chapters/final-project-presentations.html#accepted-presentations",
     "href": "chapters/final-project-presentations.html#accepted-presentations",
-    "title": "6  Final Project Presentations",
-    "section": "6.2 Accepted Presentations",
-    "text": "6.2 Accepted Presentations\nNo final-project presentations have been accepted yet.\nAdd entries in this form:\n\n\n\nProject\nPresenter(s)\nPresentation\n\n\n\n\nProject title\nName(s)\nView the slides",
+    "title": "6  Presentations and Final Projects",
+    "section": "6.4 Accepted Presentations",
+    "text": "6.4 Accepted Presentations\nNo final-project presentations have been accepted yet.\nAdd entries in this form:\n\n\n\nProject\nPresenter(s)\nPresentation\n\n\n\n\nProject title\nName(s)\nView the slides",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Final Project Presentations</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Presentations and Final Projects</span>"
     ]
   }
 ]

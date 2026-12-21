@@ -362,8 +362,8 @@ Leo Wang
 <p><a href="examples/stat3255-learning-coach/SKILL.md">Skill source</a> · Course context: <span class="citation" data-cites="yanndintroduction">Yan (<a href="#/references" role="doc-biblioref" onclick="">n.d.</a>)</span></p>
 </div>
 </section>
-<section id="try-learning-coach-in-codex" class="slide level2 smaller">
-<h2>Try Learning Coach in Codex</h2>
+<section id="ask-the-coach" class="slide level2 smaller">
+<h2>1. Ask the coach</h2>
 <p><strong>1. Place the skill in your project:</strong></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a href="" aria-label="1"></a>.agents/skills/stat3255-learning-coach/</span>
 <span id="cb3-2"><a href="" aria-label="2"></a>  SKILL.md</span>
@@ -371,14 +371,14 @@ Leo Wang
 <p>Copy the <a href="examples/stat3255-learning-coach/SKILL.md">example folder</a>, including its references. Open Codex in that project.</p>
 <p><strong>2. In Codex CLI or its IDE extension, select it with <code>$</code>:</strong></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a href="" aria-label="1"></a>$stat3255-learning-coach</span>
-<span id="cb4-2"><a href="" aria-label="2"></a>Explain this code line by line and help me check my understanding.</span>
+<span id="cb4-2"><a href="" aria-label="2"></a>Explain each line. What changes if I use &gt;= 4?</span>
 <span id="cb4-3"><a href="" aria-label="3"></a>values = [0, 4, 4, 8]</span>
 <span id="cb4-4"><a href="" aria-label="4"></a>kept = [x for x in values if x &gt; 4]</span>
 <span id="cb4-5"><a href="" aria-label="5"></a>mean = sum(kept) / len(kept)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Local skill discovery and invocation: <span class="citation" data-cites="openaindbuild">OpenAI (<a href="#/references" role="doc-biblioref" onclick="">n.d.</a>)</span>.</p>
 </section>
-<section id="what-did-the-coach-say" class="slide level2 smaller">
-<h2>What did the coach say?</h2>
+<section id="read-its-explanation" class="slide level2 smaller">
+<h2>2. Read its explanation</h2>
 <p>Selected excerpts from the recorded response:</p>
 <blockquote>
 <p>This code starts with a list of numbers, keeps the numbers that pass a condition, and calculates their average.</p>
@@ -387,13 +387,14 @@ Leo Wang
 <p>With <code>&gt;= 4</code>, both copies of 4 count: filtering does not remove duplicates.</p>
 </blockquote>
 <p>Saved response from one explicit invocation in Codex, formatted as an excerpt for reading.</p>
-<p><strong>Check next:</strong> run the calculation and try changing the filter.</p>
+<p><strong>Its explanation:</strong> the filter decides which values enter the average.</p>
+<p><strong>Next:</strong> check both results yourself.</p>
 </section>
-<section id="learning-coach-check-your-understanding" class="slide level2 smaller">
-<h2>Learning Coach: check your understanding</h2>
-<p><strong>Try a variation:</strong> What changes if we use <code>&gt;= 4</code>?</p>
+<section id="check-the-answer" class="slide level2 smaller">
+<h2>3. Check the answer</h2>
+<p><strong>Our check:</strong> run the original filter and the <code>&gt;= 4</code> variation.</p>
 <p>This Python check verifies the numbers in the recorded answer.</p>
-<div id="669036ac" class="cell" data-execution_count="2">
+<div id="9865bd25" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="" aria-label="1"></a>values <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">8</span>]</span>
 <span id="cb5-2"><a href="" aria-label="2"></a>kept <span class="op">=</span> [x <span class="cf">for</span> x <span class="kw">in</span> values <span class="cf">if</span> x <span class="op">&gt;</span> <span class="dv">4</span>]</span>
 <span id="cb5-3"><a href="" aria-label="3"></a>mean <span class="op">=</span> <span class="bu">sum</span>(kept) <span class="op">/</span> <span class="bu">len</span>(kept)</span>
@@ -409,6 +410,21 @@ New mean: 5.333</code></pre>
 </div>
 </div>
 <p><strong>Changing the filter changes what goes into the average.</strong></p>
+</section>
+<section id="project-handoff-where-did-i-leave-off" class="slide level2 smaller">
+<h2>Project Handoff: where did I leave off?</h2>
+<p><strong>You’ve understood the code. Now pause the project for a week.</strong></p>
+<p><strong>Request:</strong> “Save a handoff so I know where to resume.”</p>
+<p>The skill reads the files and available Git history, then records:</p>
+<ul>
+<li><strong>Goal:</strong> what the project is trying to answer.</li>
+<li><strong>Status:</strong> what ran, what changed, and what still needs checking.</li>
+<li><strong>Next step:</strong> the file to open and the action to take.</li>
+</ul>
+<p><strong>Example handoff</strong></p>
+<p><strong>Last session:</strong> the previous version ran successfully.</p>
+<p><strong>Next session:</strong> review the changes in <code>analysis.py</code> and run the updated code.</p>
+<p>Synthetic final-project example; handoff wording written for teaching. <a href="examples/project-handoff/SKILL.md">Skill and template</a></p>
 </section>
 <section id="which-emails-need-me-to-do-something" class="slide level2 smaller">
 <h2>Which emails need me to do something?</h2>
@@ -533,7 +549,7 @@ New mean: 5.333</code></pre>
 <h2>Daily Brief: what happened in AI?</h2>
 <p><strong>Request:</strong> “Give me 5 important AI news stories from the past 24 hours.”</p>
 <p><strong>Start:</strong> <a href="https://news.ycombinator.com/best?h=24">Hacker News: past 24 hours</a> · <strong>Verify:</strong> original sources</p>
-<p>HN readers share links, vote, and discuss. <span class="citation" data-cites="ycombinatorndhacker">(<a href="#/references" role="doc-biblioref" onclick="">Y Combinator, n.d.</a>)</span></p>
+<p>HN readers share links, vote, and discuss. <span class="citation" data-cites="ycombinatorndhacker">(<a href="#/references" role="doc-biblioref" onclick="">Y Combinator n.d.</a>)</span></p>
 <p><strong>Find → verify → assess importance → group → summarize</strong></p>
 <p><strong>Each item:</strong> what happened, why it matters, and links to learn more.</p>
 <div class="smaller">
@@ -675,25 +691,25 @@ New mean: 5.333</code></pre>
 <h2>References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-csasndcsas" class="csl-entry" role="listitem">
-Connecticut Sports Analytics Symposium. n.d. <span>“<span>CSAS 2027</span>.”</span> Accessed November 10, 2026. <a href="https://statds.org/events/csas2027/index.html">https://statds.org/events/csas2027/index.html</a>.
+Connecticut Sports Analytics Symposium. n.d. <span>“<span>CSAS 2027</span>.”</span> n.d. <a href="https://statds.org/events/csas2027/index.html">https://statds.org/events/csas2027/index.html</a>.
 </div>
 <div id="ref-hackernewsndhacker" class="csl-entry" role="listitem">
-Hacker News. n.d. <span>“<span>Hacker News API</span>.”</span> Accessed November 10, 2026. <a href="https://github.com/HackerNews/API">https://github.com/HackerNews/API</a>.
+Hacker News. n.d. <span>“<span>Hacker News API</span>.”</span> n.d. <a href="https://github.com/HackerNews/API">https://github.com/HackerNews/API</a>.
 </div>
 <div id="ref-openaindbuild" class="csl-entry" role="listitem">
-OpenAI. n.d. <span>“Build Skills.”</span> Accessed November 10, 2026. <a href="https://learn.chatgpt.com/docs/build-skills">https://learn.chatgpt.com/docs/build-skills</a>.
+OpenAI. n.d. <span>“Build Skills.”</span> n.d. <a href="https://learn.chatgpt.com/docs/build-skills">https://learn.chatgpt.com/docs/build-skills</a>.
 </div>
 <div id="ref-ycombinatorndhacker" class="csl-entry" role="listitem">
-Y Combinator. n.d. <span>“<span>Hacker News FAQ</span>.”</span> Accessed November 10, 2026. <a href="https://news.ycombinator.com/newsfaq.html">https://news.ycombinator.com/newsfaq.html</a>.
+Y Combinator. n.d. <span>“<span>Hacker News FAQ</span>.”</span> n.d. <a href="https://news.ycombinator.com/newsfaq.html">https://news.ycombinator.com/newsfaq.html</a>.
 </div>
 <div id="ref-yanndintroduction" class="csl-entry" role="listitem">
-Yan, Jun. n.d. <span>“Introduction to Data Science.”</span> Accessed November 10, 2026. <a href="https://statds.github.io/ids-book/">https://statds.github.io/ids-book/</a>.
+Yan, Jun. n.d. <span>“Introduction to Data Science.”</span> n.d. <a href="https://statds.github.io/ids-book/">https://statds.github.io/ids-book/</a>.
 </div>
 </div>
 </section>
 <section id="materials-and-ai-assistance" class="slide level2 smaller">
 <h2>Materials and AI assistance</h2>
-<p><a href="https://statds.github.io/ids-book/">Course book</a> · <a href="backup.html">Extra examples: Environment Doctor and Project Handoff</a></p>
+<p><a href="https://statds.github.io/ids-book/">Course book</a></p>
 <p>Example skills, synthetic inputs, and scripts accompany the slides.</p>
 <p>OpenAI Codex helped draft the slides and example skills, write supporting code, and check results. I reviewed and revised the presentation.</p>
 <p>The Python checks verify calculations. The recorded coach response is one behavioral example. Further runs are needed to test consistency and automatic skill selection.</p>

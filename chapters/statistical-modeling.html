@@ -152,7 +152,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/final-project-presentations.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Final Project Presentations</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Presentations and Final Projects</span></span></a>
   </div>
 </li>
     </ul>
@@ -160,8 +160,23 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#perfect-separation-in-logistic-regression" id="toc-perfect-separation-in-logistic-regression" class="nav-link active" data-scroll-target="#perfect-separation-in-logistic-regression"><span class="header-section-number">4.1</span> Perfect Separation in Logistic Regression</a></li>
+  <li><a href="#naive-bayes" id="toc-naive-bayes" class="nav-link" data-scroll-target="#naive-bayes"><span class="header-section-number">4.2</span> Naive Bayes</a></li>
+  <li><a href="#support-vector-machines" id="toc-support-vector-machines" class="nav-link" data-scroll-target="#support-vector-machines"><span class="header-section-number">4.3</span> Support Vector Machines</a></li>
+  <li><a href="#decision-trees" id="toc-decision-trees" class="nav-link" data-scroll-target="#decision-trees"><span class="header-section-number">4.4</span> Decision Trees</a></li>
+  <li><a href="#random-forest" id="toc-random-forest" class="nav-link" data-scroll-target="#random-forest"><span class="header-section-number">4.5</span> Random Forest</a></li>
+  <li><a href="#gradient-boosting" id="toc-gradient-boosting" class="nav-link" data-scroll-target="#gradient-boosting"><span class="header-section-number">4.6</span> Gradient Boosting</a></li>
+  <li><a href="#principal-component-analysis-pca" id="toc-principal-component-analysis-pca" class="nav-link" data-scroll-target="#principal-component-analysis-pca"><span class="header-section-number">4.7</span> Principal Component Analysis (PCA)</a></li>
+  <li><a href="#multidimensional-scaling" id="toc-multidimensional-scaling" class="nav-link" data-scroll-target="#multidimensional-scaling"><span class="header-section-number">4.8</span> Multidimensional Scaling</a></li>
+  <li><a href="#k-means-clustering" id="toc-k-means-clustering" class="nav-link" data-scroll-target="#k-means-clustering"><span class="header-section-number">4.9</span> K-Means Clustering</a></li>
+  <li><a href="#fdr-control" id="toc-fdr-control" class="nav-link" data-scroll-target="#fdr-control"><span class="header-section-number">4.10</span> FDR Control</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -185,32 +200,59 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Student presentations in this chapter concern statistical reasoning, prediction, dimension reduction, clustering, and supervised learning.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Presentation</th>
-<th style="text-align: left;">Presenter</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><a href="../topic/decision-trees/">Decision Trees</a></td>
-<td style="text-align: left;">Mahiba Mansur</td>
-<td style="text-align: left;">Classification.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="../topic/morissette-separation/">Perfect Separation in Logistic Regression</a></td>
-<td style="text-align: left;">Carter Morissette</td>
-<td style="text-align: left;">Limits of logistic regression.</td>
-</tr>
-</tbody>
-</table>
+<p>The presentations in this chapter cover supervised learning, unsupervised learning, and statistical inference. The supervised learning topics begin with perfect separation in logistic regression and end with decision trees and two ensembles built from trees. The unsupervised learning topics pair two approaches to dimension reduction before turning to clustering. The chapter closes with false discovery rate control for multiple testing.</p>
+<section id="perfect-separation-in-logistic-regression" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="perfect-separation-in-logistic-regression"><span class="header-section-number">4.1</span> Perfect Separation in Logistic Regression</h2>
+<p><strong>Topic presentation:</strong> <a href="../topic/morissette-separation/">Perfect Separation in Logistic Regression</a> by Carter Morissette</p>
+<p>This presentation simulates a pass/fail example where one cutoff splits the outcomes perfectly, so logistic regression has no finite best slope. It shows the warning signs, then compares a ridge penalty and merged categories as fixes and previews Firth’s method.</p>
+</section>
+<section id="naive-bayes" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="naive-bayes"><span class="header-section-number">4.2</span> Naive Bayes</h2>
+<p><strong>Topic presentation:</strong> <a href="../topic/nick-tria-naive-bayes/">Naive Bayes</a> by Nicholas Tria</p>
+<p>The Naive Bayes presentation introduces the classifier, which uses Bayes’ Theorem as the basis for probabilistic classification. It demonstrates Gaussian and Multinomial Naive Bayes using examples, interprets results, and explains limitations and takeaways.</p>
+</section>
+<section id="support-vector-machines" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="support-vector-machines"><span class="header-section-number">4.3</span> Support Vector Machines</h2>
+<p><strong>Topic presentation:</strong> <a href="../topic/horan-elizabeth-svm/index.qmd">Support Vector Machines</a> by Elizabeth Horan</p>
+<p>This presentation introduces classification using maximum-margin boundaries and kernel methods. It contrasts hard and soft margins, then uses simulated data shaped like two interleaving moons to show how kernels can produce curved decision boundaries. A separate example uses cross-validation to tune the model before measuring accuracy on held-out data.</p>
+</section>
+<section id="decision-trees" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="decision-trees"><span class="header-section-number">4.4</span> Decision Trees</h2>
+<p><strong>Topic presentation:</strong> <a href="../topic/decision-trees/">Decision Trees</a> by Mahiba Mansur</p>
 <p>The decision-tree presentation fits a small classifier using request fields available at creation, compares it with a majority baseline, and explains why accuracy alone can hide missed Illegal Parking requests.</p>
-<p>The perfect-separation presentation simulates a pass/fail example where one cutoff splits the outcomes perfectly, so logistic regression has no finite best slope. It shows the warning signs, then compares a ridge penalty and merged categories as fixes and previews Firth’s method.</p>
+</section>
+<section id="random-forest" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="random-forest"><span class="header-section-number">4.5</span> Random Forest</h2>
+<p><strong>Topic presentation:</strong> <a href="../topic/sadie-bucco-random-forest/">Random Forest</a> by Sadie Bucco</p>
+<p>The random forest presentation explains how bootstrapping and feature subsampling improve on single decision trees. It walks through a classification example in Python using NYC 311 Service Request data, covers evaluation metrics and grid-search tuning, and closes with the method’s limitations.</p>
+</section>
+<section id="gradient-boosting" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="gradient-boosting"><span class="header-section-number">4.6</span> Gradient Boosting</h2>
+<p><strong>Topic presentation:</strong> <a href="../topic/kiani-gradient-boosting/">Gradient Boosting</a> by Ismail Kiani</p>
+<p>This presentation explains how decision trees sequentially correct prediction errors. It demonstrates the method using data from 442 diabetes patients and shows how one boosting iteration reduces training mean squared error by 20.88%.</p>
+</section>
+<section id="principal-component-analysis-pca" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="principal-component-analysis-pca"><span class="header-section-number">4.7</span> Principal Component Analysis (PCA)</h2>
+<p><strong>Topic presentation:</strong> <a href="../topic/chok-pca/">Principal Component Analysis (PCA)</a> by Isaac Chok</p>
+<p>The PCA presentation summarizes eight overlapping measures of NYC illegal-parking requests for 132 ZIP areas. It standardizes the columns, reads the scree plot and loadings, and shows that the first component tracks household car ownership, a census variable held out of the fit. It ends with the cost of skipping standardization and other common mistakes.</p>
+</section>
+<section id="multidimensional-scaling" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="multidimensional-scaling"><span class="header-section-number">4.8</span> Multidimensional Scaling</h2>
+<p><strong>Topic presentation:</strong> <a href="../topic/hartman-mds/">Multidimensional Scaling</a> by Mikaela Hartman</p>
+<p>This presentation introduces multidimensional scaling, a tool for modeling high-dimensional pairwise data in a low-dimensional space. It includes one low-dimensional and one high-dimensional example of metric multidimensional scaling and discusses limitations of the method.</p>
+</section>
+<section id="k-means-clustering" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="k-means-clustering"><span class="header-section-number">4.9</span> K-Means Clustering</h2>
+<p><strong>Topic presentation:</strong> <a href="../topic/fontana-k-means">K-Means Clustering</a> by Adam Fontana</p>
+<p>This presentation introduces K-means clustering by grouping simulated points with scikit-learn. It shows how the algorithm alternates between assigning points to their nearest cluster center and recomputing the centers. The presentation uses the elbow method to examine how the within-cluster sum of squares changes as the number of clusters increases.</p>
+</section>
+<section id="fdr-control" class="level2" data-number="4.10">
+<h2 data-number="4.10" class="anchored" data-anchor-id="fdr-control"><span class="header-section-number">4.10</span> FDR Control</h2>
+<p><strong>Topic presentation:</strong> <a href="../topic/ruveyda-fdrc/">FDR Control</a> by Ruveyda Maras</p>
+<p>This presentation introduces the Benjamini-Hochberg procedure for controlling the false discovery rate when testing many hypotheses. It shows how to apply the procedure to ordered p-values by hand and in Python. Repeated simulations compare independent and correlated tests and illustrate how dependence can affect the results.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
