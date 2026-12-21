@@ -29,8 +29,7 @@ book: check-tools ## Render the book pages.
 	$(QUARTO) render $(QUARTO_ARGS)
 
 presentations: check-tools ## Render all topic and final presentations.
-	$(QUARTO) render topic --profile presentations $(QUARTO_ARGS)
-	$(QUARTO) render final --profile presentations $(QUARTO_ARGS)
+	$(QUARTO) render --profile presentations $(QUARTO_ARGS)
 
 preview: check-tools ## Preview the book with live reload.
 	$(QUARTO) preview $(QUARTO_ARGS)
