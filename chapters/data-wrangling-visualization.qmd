@@ -1,44 +1,26 @@
 # Data Wrangling and Visualization
 
-Student presentations in this chapter concern transforming, summarizing, and
-communicating data through tables and graphics.
+This chapter follows data from preparation to visualization. It starts with
+data manipulation in pandas, then moves from reading a plot to building
+graphics with Plotnine and mapping spatial data.
 
-## Creating Presentations with Quarto
-
-**Example presentation:**
-[Creating presentations with Quarto](../topic/example-quarto-presentations/)
-
-This example introduces RevealJS presentations in Quarto, including slide
-structure, executable Python code, figures, and a pre-submission rendering
-check.
-
-**Presentation-skills example:**
-[Presentation skills for data science](../topic/presentation-skills/)
-
-This example focuses on clear stories, readable slides, effective delivery,
-and claims that are proportionate to the evidence.
-
-**Topic example:**
-[Reading a plot](../topic/plot/)
-
-This example demonstrates a focused explanation, a reproducible figure, and
-careful interpretation of association and causation.
+## Data Manipulation with Pandas
 
 **Topic presentation:**
 [Data Manipulation with Pandas](../topic/ong-pandas/) by Enrico Ong
 
-Presented by Enrico Ong. This presentation uses FiveThirtyEight's college
-majors data to show four
+This presentation uses FiveThirtyEight's college majors data to show four
 pandas verbs: select, filter, create, and group. It ends by checking how many
 rows each summary used and what the result does not show.
 
-**Topic presentation:**
-[Visualizing Spatial Data](../topic/visualizing-spatial-data/)
+## Reading a Plot
 
-This presentation uses Python and GeoPandas to map population density across
-Connecticut's eight counties. It demonstrates how geographic boundary data and
-population statistics can be combined to create a choropleth map and
-communicate spatial variation.
+**Topic example:** [Reading a plot](../topic/plot/)
+
+This example demonstrates a focused explanation, a reproducible figure, and
+careful interpretation of association and causation.
+
+## Grammar of Graphics with Plotnine
 
 **Topic presentation:**
 [Grammar of Graphics with Plotnine](../topic/erik-ggplot-presentation/) by Erik
@@ -48,3 +30,13 @@ This presentation uses illegal parking requests data that was extracted from
 311 service requests from NYC open source public data. It shows how to use
 functions from the plotnine package library to build modular plots and explains
 its advantages over traditional methods.
+
+## Visualizing Spatial Data
+
+**Topic presentation:**
+[Visualizing Spatial Data](../topic/visualizing-spatial-data/)
+
+This presentation uses Python and GeoPandas to map population density across
+Connecticut's eight counties. It demonstrates how geographic boundary data and
+population statistics can be combined to create a choropleth map and
+communicate spatial variation.

@@ -39,12 +39,18 @@ presentation. A topic presentation explains a method or idea and belongs under
 under `final/`.
 
 Each topic presentation needs a short catalog entry in its relevant topical
-chapter. Final-project presentations are collected in the Final Project
-Presentations chapter. In both cases, the slide deck is the substantive
+chapter. Final-project presentations are collected in the Presentations and
+Final Projects chapter. In both cases, the slide deck is the substantive
 contribution; contributors do not need to rewrite slides as prose.
 
-The topical chapters and final-project chapter organize and link to
-presentations; they do not duplicate the instructor book.
+The [midterm project](midterm/project.qmd) comes before the presentation
+chapters. The student topics then follow the data science workflow, from
+[data acquisition](chapters/data-acquisition.qmd) through
+[wrangling and visualization](chapters/data-wrangling-visualization.qmd)
+and [statistical modeling](chapters/statistical-modeling.qmd).
+[Advanced methods and artificial intelligence](chapters/advanced-methods-ai.qmd)
+build on these topics. The book closes with presentation guidance and
+examples in [Presentations and Final Projects](chapters/final-project-presentations.qmd).
 
 ## Clone and Render the Notes Locally
 
@@ -495,7 +501,7 @@ accepted.
 The final-project presentation schedule follows the same seeded student order.
 The final two instructional weeks and the December 12 meeting, from
 10:00 a.m. to noon, are reserved for final presentations. The
-[Final Project Presentations](chapters/final-project-presentations.qmd)
+[Presentations and Final Projects](chapters/final-project-presentations.qmd)
 chapter collects links to the rendered decks.
 
 | Date | Presenter | Project |
@@ -536,7 +542,7 @@ Use the following workflow:
 3. Copy and adapt the example directory into `topic/` or `final/`, according to
    the kind of presentation.
 4. Add a short entry to the appropriate topical chapter, or add the final
-   project to the Final Project Presentations chapter.
+   project to the Presentations and Final Projects chapter.
 5. Activate the course Python environment when computation is required.
 6. Render and review the presentation locally.
 7. Make small commits with informative messages.

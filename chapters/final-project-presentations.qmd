@@ -1,4 +1,4 @@
-# Final Project Presentations
+# Presentations and Final Projects
 
 Final-project presentations report an original data-science project. They are
 different from topic presentations: a topic presentation teaches a method or
@@ -9,7 +9,28 @@ Each accepted presentation has its source in
 `final/<project-name>/index.qmd`. The rendered deck is linked below after the
 project is accepted.
 
-## Example presentations
+The chapter starts with planning a presentation and building slides in
+Quarto. It then shows two instructor examples and lists accepted student
+projects.
+
+## Presentation Skills for Data Science
+
+**Presentation-skills example:**
+[Presentation skills for data science](../topic/presentation-skills/)
+
+This example focuses on clear stories, readable slides, effective delivery,
+and claims that are proportionate to the evidence.
+
+## Creating Presentations with Quarto
+
+**Example presentation:**
+[Creating presentations with Quarto](../topic/example-quarto-presentations/)
+
+This example introduces RevealJS presentations in Quarto, including slide
+structure, executable Python code, figures, and a pre-submission rendering
+check.
+
+## Example Presentations
 
 These instructor-created examples demonstrate the expected project narrative.
 

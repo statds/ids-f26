@@ -1,14 +1,19 @@
 # Data Acquisition and Engineering
 
-Student presentations in this chapter concern obtaining, exchanging, storing,
-and programmatically accessing data.
+This chapter introduces two ways to collect data from the web. It starts
+with a general example of working with an application programming interface
+(API), then applies that workflow to U.S. Census data. The chapter closes
+with web scraping, where the example extracts data from pages.
 
-**Topic example:**
-[Working with an API](../topic/api/)
+## Working with an API
+
+**Topic example:** [Working with an API](../topic/api/)
 
 This example shows how to separate a documented data request from the analysis
 and how to avoid exposing credentials or depending unnecessarily on a live
 service.
+
+## Accessing US Census Data
 
 **Topic presentation:**
 [Accessing US Census Data](../topic/amanda-noe-census-data/) by Amanda Noe
@@ -17,12 +22,13 @@ This presentation introduces Census data sources and demonstrates using the
 Census API in Python, loading an API key from a local `.env` file, and
 converting returned data into pandas data frames for plots and maps.
 
+## Web Scraping with Python
+
 **Topic presentation:**
 [Web Scraping with Python](../topic/distefano-web-scraping/)
 by Cristian Distefano
 
-This presentation demonstrates how to collect information from
-webpages using Python's requests and BeautifulSoup packages.
-It shows how to extract and clean book data, organize the results
-in a pandas DataFrame, and visualize the collected prices.
-It also discusses limitations and responsible web scraping.
+This presentation demonstrates how to collect information from webpages using
+Python's requests and BeautifulSoup packages. It shows how to extract and clean
+book data, organize the results in a pandas DataFrame, and visualize the
+collected prices. It also discusses limitations and responsible web scraping.
